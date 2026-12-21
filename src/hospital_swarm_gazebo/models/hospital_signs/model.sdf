@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <!-- Not spawned: this folder only holds the sign textures under materials/textures. -->
+  <model name="hospital_signs">
+    <static>true</static>
+    <link name="link"/>
+  </model>
+</sdf>

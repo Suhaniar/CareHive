@@ -1,0 +1,41 @@
+# Xbox One / Series controller via ROS 2 Jazzy joy_node (SDL2 GameController mapping).
+# SDL2 indices differ from the old ROS 1 / xpad jsX mapping:
+#   buttons: A=0 B=1 X=2 Y=3 BACK=4 GUIDE=5 START=6 LSTICK=7 RSTICK=8 LB=9 RB=10
+#            DPAD_UP=11 DPAD_DOWN=12 DPAD_LEFT=13 DPAD_RIGHT=14
+#   axes:    LX=0 LY=1 RX=2 RY=3 LT=4 RT=5   (stick up / left = +1; triggers rest at +1)
+# Check with:  ros2 run joy joy_node   +   ros2 topic echo /joy   (press each button)
+# Any index can be set to -1 to disable that control.
+
+joy_node:
+  ros__parameters:
+    deadzone: 0.0            # swarm_teleop applies its own deadzone
+    autorepeat_rate: 20.0    # keep /joy flowing while idle (the teleop watchdog relies on it)
+    sticky_buttons: false
+
+swarm_teleop_node:
+  ros__parameters:
+    publish_rate_hz: 20.0
+    joy_timeout_s: 0.5       # no /joy for this long -> zero every robot
+    zero_burst: 3            # zero commands sent on stop, then go quiet
+
+    deadzone: 0.1
+    axis_linear: 1           # left stick Y
+    axis_angular: 0          # left stick X (set 2 for right stick X)
+    axis_linear_sign: 1.0    # flip to -1.0 if pushing forward drives backwards
+    axis_angular_sign: 1.0   # flip to -1.0 if left turns right
+
+    # TurtleBot3 Waffle limits: 0.26 m/s, 1.82 rad/s. Normal mode is about half.
+    normal_linear: 0.13
+    normal_angular: 0.9
+    turbo_linear: 0.26
+    turbo_angular: 1.8
+
+    button_deadman: 9        # LB: hold to drive
+    button_turbo: 10         # RB: hold (with LB) for turbo
+    button_select: [0, 1, 2] # A, B, X -> robots[0], robots[1], robots[2] in robots.yaml order
+    button_all: 3            # Y: drive every robot together
+    button_cycle_prev: 13    # D-pad left
+    button_cycle_next: 14    # D-pad right
+    axis_dpad_x: -1          # D-pad as an axis (old drivers: 6, left = +1); -1 = unused
+    button_estop: 4          # Back/View: stop all and latch
+    button_estop_release: 6  # Start/Menu: release the latch

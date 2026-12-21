@@ -1,0 +1,22 @@
+# Single source of truth for the swarm. Adding a robot = adding one line under `robots:`.
+# Poses are in the `map` frame (= Gazebo world frame); the three charging docks are at
+# x = 8.5 / 10.5 / 12.5, y = -8.6 (see hospital_swarm_gazebo/tools/generate_world.py).
+#
+# role: "master" | "slave". Static in Phase 1; later derived from /swarm/leader.
+
+# /robot_N/cmd_vel message type. true = geometry_msgs/TwistStamped (what the TurtleBot3 Jazzy
+# gz bridge and Nav2 Jazzy use), false = geometry_msgs/Twist.
+cmd_vel_stamped: true
+
+# LiDAR update rate [Hz] for every robot.
+scan_rate_hz: 5.0
+
+# Chassis/beacon colour per role, RGBA 0..1 (deck palette: amber E8A33D, teal 0E8C98).
+role_colors:
+  master: [0.910, 0.639, 0.239, 1.0]
+  slave: [0.055, 0.549, 0.596, 1.0]
+
+robots:
+  - {name: robot_1, x: 8.5, y: -8.6, yaw: 1.5708, role: master}
+  - {name: robot_2, x: 10.5, y: -8.6, yaw: 1.5708, role: slave}
+  - {name: robot_3, x: 12.5, y: -8.6, yaw: 1.5708, role: slave}
