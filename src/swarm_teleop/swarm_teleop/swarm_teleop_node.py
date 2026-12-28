@@ -12,14 +12,13 @@ from typing import Any
 
 from geometry_msgs.msg import Twist, TwistStamped
 from rcl_interfaces.msg import ParameterDescriptor
-import rclpy
 from rclpy.clock import Clock, ClockType
-from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import Joy
 from std_msgs.msg import String
 
+from swarm_teleop.node_runner import run_node
 from swarm_teleop.teleop_core import Command, Mapping, TeleopCore
 
 # name -> (default, description); the default type is the parameter type.
@@ -130,17 +129,8 @@ class SwarmTeleop(Node):
 
 
 def main(args: list[str] | None = None) -> None:
-    rclpy.init(args=args)
-    node = SwarmTeleop()
-    try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass  # Ctrl-C or SIGTERM from ros2 launch: shut down quietly
-    finally:
-        if rclpy.ok():
-            node.stop_all()
-        node.destroy_node()
-        rclpy.try_shutdown()
+    # on_stop: a robot that is moving when teleop is stopped must not keep its last command
+    run_node(SwarmTeleop, args, on_stop=SwarmTeleop.stop_all)
 
 
 if __name__ == '__main__':

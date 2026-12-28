@@ -44,9 +44,24 @@ def robot_displays(name: str, color: str) -> list[dict[str, Any]]:
     ]
 
 
-def build_rviz_config(base: dict[str, Any], fleet: Fleet) -> dict[str, Any]:
+def slam_map_display() -> dict[str, Any]:
+    return {
+        'Class': 'rviz_default_plugins/Map', 'Name': 'SLAM map', 'Enabled': True,
+        'Topic': _topic('/map', durability='Transient Local'),
+        'Update Topic': _topic('/map_updates'),
+        'Color Scheme': 'map', 'Alpha': 1, 'Draw Behind': True,
+    }
+
+
+def build_rviz_config(base: dict[str, Any], fleet: Fleet, slam: bool = False) -> dict[str, Any]:
     cfg = copy.deepcopy(base)
     displays = cfg['Visualization Manager']['Displays']
+    if slam:
+        # The known floor plan would cover the map being built. Tick it in RViz to compare.
+        for display in displays:
+            if display['Name'] == 'Floor plan':
+                display['Enabled'] = False
+        displays.append(slam_map_display())
     for i, robot in enumerate(fleet.robots):
         displays.extend(robot_displays(robot.name, PALETTE[i % len(PALETTE)]))
     return cfg

@@ -11,9 +11,8 @@ from __future__ import annotations
 import os
 
 from geometry_msgs.msg import Point
+from hospital_swarm_bringup.node_runner import run_node
 from rcl_interfaces.msg import ParameterDescriptor
-import rclpy
-from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from std_msgs.msg import ColorRGBA
@@ -98,15 +97,7 @@ class FloorPlanPublisher(Node):
 
 
 def main(args: list[str] | None = None) -> None:
-    rclpy.init(args=args)
-    node = FloorPlanPublisher()
-    try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass  # Ctrl-C or SIGTERM from ros2 launch: shut down quietly
-    finally:
-        node.destroy_node()
-        rclpy.try_shutdown()
+    run_node(FloorPlanPublisher, args)
 
 
 if __name__ == '__main__':

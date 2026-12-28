@@ -1,8 +1,9 @@
 """
 Start the whole simulation: Gazebo hospital world + every robot in robots.yaml + RViz.
 
-Usage: ros2 launch hospital_swarm_bringup sim.launch.py [headless:=true] [rviz:=false]
-       [world:=hospital_floor] [robots_file:=...] [gz_verbosity:=2] [gpu:=auto|nvidia|off]
+Usage: ros2 launch hospital_swarm_bringup sim.launch.py [slam:=robot_1] [headless:=true]
+       [rviz:=false] [world:=hospital_floor] [robots_file:=...] [gz_verbosity:=2]
+       [gpu:=auto|nvidia|off]
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ import shutil
 import subprocess
 import tempfile
 
-from ament_index_python.packages import get_package_share_directory
+from ament_index_python.packages import get_package_share_directory, PackageNotFoundError
 from hospital_swarm_bringup.fleet import default_robots_file, load_fleet
 from hospital_swarm_bringup.rviz_config import build_rviz_config
 from launch import LaunchContext, LaunchDescription
@@ -69,6 +70,15 @@ def _gpu_env(mode: str) -> tuple[dict[str, str], str]:
     return env, 'GPU: NVIDIA (it drives the display, so GLX already uses it; EGL pinned to it)'
 
 
+def _require_slam_toolbox() -> None:
+    """Fail before anything has started: ros2 launch leaves Gazebo running after a late error."""
+    try:
+        get_package_share_directory('slam_toolbox')
+    except PackageNotFoundError:
+        raise RuntimeError('slam:=... needs slam_toolbox. Install it with: sudo apt install '
+                           'ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server') from None
+
+
 def _launch(context: LaunchContext) -> list:
     def arg(name: str) -> str:
         return LaunchConfiguration(name).perform(context)
@@ -80,6 +90,10 @@ def _launch(context: LaunchContext) -> list:
                                                                    f'{world}.sdf')
     world_name = os.path.splitext(os.path.basename(world_file))[0]
     headless = _truthy(arg('headless'))
+    mapper = arg('slam')
+    if mapper:
+        fleet.robot(mapper)  # fail early on a typo
+        _require_slam_toolbox()
 
     gz_args = f'-r -v {arg("gz_verbosity")} '
     if headless:
@@ -106,7 +120,14 @@ def _launch(context: LaunchContext) -> list:
                 'namespace': robot.name, 'x': str(robot.x), 'y': str(robot.y),
                 'yaw': str(robot.yaw), 'role': robot.role, 'world': world_name,
                 'robots_file': robots_file, 'use_sim_time': 'true',
+                'static_map_tf': 'false' if robot.name == mapper else 'true',
             }.items()))
+
+    if mapper:
+        actions.append(IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(BRINGUP, 'launch', 'slam.launch.py')),
+            launch_arguments={'robot': mapper, 'robots_file': robots_file,
+                              'use_sim_time': 'true'}.items()))
 
     layout = os.path.join(os.path.dirname(world_file), f'{world_name}_layout.yaml')
     if os.path.exists(layout):
@@ -116,7 +137,7 @@ def _launch(context: LaunchContext) -> list:
 
     if _truthy(arg('rviz')):
         with open(os.path.join(BRINGUP, 'rviz', 'swarm.rviz'), encoding='utf-8') as f:
-            rviz_cfg = build_rviz_config(yaml.safe_load(f), fleet)
+            rviz_cfg = build_rviz_config(yaml.safe_load(f), fleet, slam=bool(mapper))
         rviz_file = os.path.join(tempfile.mkdtemp(prefix='hospital_swarm_rviz_'), 'swarm.rviz')
         with open(rviz_file, 'w', encoding='utf-8') as f:
             yaml.safe_dump(rviz_cfg, f, sort_keys=False)
@@ -134,6 +155,9 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument('headless', default_value='false',
                               description='true = Gazebo server only (no GUI)'),
         DeclareLaunchArgument('rviz', default_value='true', description='Start RViz2'),
+        DeclareLaunchArgument('slam', default_value='',
+                              description='Robot that maps the floor with its LiDAR, e.g. '
+                                          'robot_1 (empty = no SLAM)'),
         DeclareLaunchArgument('robots_file', default_value=default_robots_file(),
                               description='Fleet definition (robots.yaml)'),
         DeclareLaunchArgument('gz_verbosity', default_value='2',

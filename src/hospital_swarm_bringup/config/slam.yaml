@@ -1,0 +1,85 @@
+# slam_toolbox (online async) tuning for the TurtleBot3 Waffle LiDAR: 360 beams, 5 Hz, 3.5 m.
+# Frames and the scan topic depend on the robot and are set in hospital_swarm_bringup/slam.py.
+#
+# "stock" = slam_toolbox's mapper_params_online_async.yaml, made for LiDARs that see 20 m. With
+# 3.5 m there are long stretches where a scan hardly says where the robot is, so these values trust
+# the odometry (wheel distance + IMU heading, see imu_odometry.py) and allow only small, well
+# supported corrections. They were chosen on a 256 m drive through every room, replayed with many
+# different odometry errors: a value that looks better on one drive can tear the map on the next.
+/**:
+  ros__parameters:
+    mode: mapping
+    use_map_saver: true
+    enable_interactive_mode: false       # (stock true) RViz graph editing; keeps every raw scan
+
+    # Map output
+    resolution: 0.05                     # [m/cell]
+    map_update_interval: 2.0             # [s] how often /map is redrawn (stock 5.0)
+    max_laser_range: 3.5                 # [m] the LiDAR's own limit (stock 20.0)
+    min_laser_range: 0.12
+    occupancy_threshold: 0.1
+    min_pass_through: 2
+
+    # TF: map -> <robot>/odom_imu
+    transform_publish_period: 0.02
+    transform_timeout: 0.2
+    tf_buffer_duration: 30.0
+    restamp_tf: false
+
+    # Which scans enter the map. The precise check also accepts turns on the spot; without it only
+    # distance counts.
+    throttle_scans: 1
+    minimum_time_interval: 0.2           # [s] (stock 0.5)
+    minimum_travel_distance: 0.25        # [m] (stock 0.5)
+    minimum_travel_heading: 0.25         # [rad] (stock 0.5)
+    check_min_dist_and_heading_precisely: true   # (stock false)
+
+    # Scan matching against the last scan_buffer_size scans (here 10 m of driving)
+    use_scan_matching: true
+    use_scan_barycenter: true
+    scan_buffer_size: 40                 # (stock 10)
+    scan_buffer_maximum_scan_distance: 10.0
+    link_match_minimum_response_fine: 0.1
+    link_scan_maximum_distance: 1.5
+    use_response_expansion: false        # (stock true) turns up to 80 deg to find any match at all
+
+    # Search grid. Fine steps matter most: the stock 1 cm / 0.2 deg steps round every match by more
+    # than the wheels are wrong. "Same as the wheels say" must be one of the tested poses, so
+    # coarse_search_angle_offset / coarse_angle_resolution and
+    # coarse_angle_resolution / 2 / fine_search_angle_offset must be whole numbers.
+    correlation_search_space_dimension: 0.3      # [m] (stock 0.5)
+    correlation_search_space_resolution: 0.005   # [m] (stock 0.01)
+    correlation_search_space_smear_deviation: 0.05   # [m] (stock 0.1), at most 10x the resolution
+    coarse_search_angle_offset: 0.0349           # [rad] (stock 0.349) + fine step: 3 deg at most
+    coarse_angle_resolution: 0.0349              # [rad]
+    fine_search_angle_offset: 0.0008725          # [rad] step size, despite the name (stock 0.00349)
+
+    # How far a match may pull the pose away from the odometry; smaller = trust the odometry more.
+    # Distance: stops the slide along corridors, where the walls look the same everywhere.
+    # Heading: stops the twist in doorways, where only a few points overlap with the map so far.
+    distance_variance_penalty: 0.08      # (stock 0.5)
+    angle_variance_penalty: 0.012        # (stock 1.0) only right with the IMU's heading
+    minimum_distance_penalty: 0.5
+    minimum_angle_penalty: 0.2           # (stock 0.9: a wrong heading costs at most 10 %)
+
+    # Loop closure: recognise a place seen before and spread the accumulated drift. This ignores the
+    # odometry, so a wrong match tears the map: with the stock 8 m window it once slid 2.3 m along
+    # the benches in the lab. Keep the window just larger than the drift that can build up.
+    do_loop_closing: true
+    loop_search_maximum_distance: 2.0    # [m] (stock 3.0)
+    loop_match_minimum_chain_size: 10
+    loop_match_maximum_variance_coarse: 0.15     # [m2] (stock 3.0) refuse if it could slide
+    loop_match_minimum_response_coarse: 0.45     # (stock 0.35)
+    loop_match_minimum_response_fine: 0.55       # (stock 0.45)
+    loop_search_space_dimension: 3.0     # [m] (stock 8.0) = up to 1.5 m each way
+    loop_search_space_resolution: 0.05
+    loop_search_space_smear_deviation: 0.03
+
+    # Pose-graph solver
+    solver_plugin: solver_plugins::CeresSolver
+    ceres_linear_solver: SPARSE_NORMAL_CHOLESKY
+    ceres_preconditioner: SCHUR_JACOBI
+    ceres_trust_strategy: LEVENBERG_MARQUARDT
+    ceres_dogleg_type: TRADITIONAL_DOGLEG
+    ceres_loss_function: None
+    stack_size_to_use: 40000000          # needed to save large pose graphs

@@ -1,4 +1,4 @@
-# CLAUDE.md — Hospital Swarm Simulation (Phase 1: world + 3 robots + Xbox teleop)
+# CLAUDE.md — Hospital Swarm Simulation (Phase 1: world + 3 robots + Xbox teleop + SLAM map)
 
 ## What this project is
 
@@ -13,14 +13,16 @@ trails, infection-aware routing and a simulated mesh. **None of that is in scope
 
 1. A Gazebo world that looks and behaves like **one hospital floor** (layout below).
 2. **3 TurtleBot3 robots** spawned in it, each in its own namespace, each with a working **LiDAR**
-   (it must publish `/robot_N/scan` now even though nothing consumes it yet).
+   (it must publish `/robot_N/scan`; SLAM uses the scan of the robot that is mapping).
 3. **Manual remote operation ("ROV" / teleop) of all 3 robots from one Xbox controller**, with a
    keyboard fallback.
 4. **robot_1 is the master, robot_2 and robot_3 are slaves.** For now the role is a static launch
    parameter, but it must be modelled as *data* (a parameter + a topic), never baked into names or
    code paths, because later the master is elected at runtime and can move to any robot.
+5. **SLAM map from one robot's LiDAR** (added by the user on 2026-12-24): `slam:=robot_N` maps the
+   floor with slam_toolbox while that robot is driven by hand.
 
-Do not implement Nav2, SLAM, leader election, task allocation or mesh simulation in this phase.
+Do not implement Nav2, leader election, task allocation or mesh simulation in this phase.
 Do structure the code so those can be added later without renaming topics or packages.
 
 ---
@@ -37,6 +39,7 @@ Do structure the code so those can be added later without renaming topics or pac
 | Joystick | `joy` (`joy_node`, SDL2-based) + our own `swarm_teleop` node. Xbox One / Series controller, USB or Bluetooth. |
 | Keyboard fallback | `teleop_twist_keyboard` |
 | Viz | RViz2 |
+| SLAM | `slam_toolbox` (online async, lifecycle node), `nav2_map_server` only to save the map |
 
 Install (verify each package exists for Jazzy before relying on it):
 
@@ -47,7 +50,8 @@ Install (verify each package exists for Jazzy before relying on it):
 sudo apt install ros-jazzy-ros-gz ros-jazzy-joy ros-jazzy-teleop-twist-keyboard \
   ros-jazzy-robot-state-publisher ros-jazzy-turtlebot3-description ros-jazzy-turtlebot3-msgs \
   ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-tf2-tools ros-jazzy-tf2-ros \
-  ros-jazzy-ros2launch ros-jazzy-launch-ros ros-jazzy-ros2cli-common-extensions xterm
+  ros-jazzy-ros2launch ros-jazzy-launch-ros ros-jazzy-ros2cli-common-extensions xterm \
+  ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server
 ```
 
 Only copy model files (meshes, SDF) out of the TurtleBot3 packages. Do not edit installed packages.
@@ -64,8 +68,11 @@ capstone_ws/src/
     launch/sim.launch.py       # world + all robots + bridges + RSP  (one command starts everything)
     launch/teleop.launch.py    # joy_node + swarm_teleop
     launch/spawn_robot.launch.py  # spawns ONE robot given namespace, pose, role  (reused per robot)
+    launch/slam.launch.py      # slam_toolbox for one robot; started by sim.launch.py slam:=robot_N
     config/robots.yaml         # list of robots: name, x, y, yaw, role  (single source of truth)
     config/xbox.yaml           # joystick mapping + speeds
+    config/slam.yaml           # slam_toolbox tuning for the 3.5 m LiDAR (frames: slam.py)
+    maps/hospital_floor.*      # map made with slam:=robot_1, in the `map` frame
     rviz/swarm.rviz
   hospital_swarm_gazebo/       # ament_cmake: world + models only
     tools/generate_world.py    # GENERATES worlds/hospital_floor.sdf, *_layout.yaml, sign textures
@@ -105,6 +112,9 @@ Shared:
 - `/teleop/active_robot` — `std_msgs/String`, which robot the joystick currently drives.
 - `/hospital/floor_plan` — `visualization_msgs/MarkerArray`, latched; 2-D plan for RViz from
   `worlds/hospital_floor_layout.yaml` (generated with the world).
+- `/map` — `nav_msgs/OccupancyGrid`, latched, only with `slam:=robot_N`. That robot's static
+  `map → robot_N/odom` is replaced by `map → robot_N/odom_imu` (slam_toolbox) `→ robot_N/odom`
+  (`imu_odometry`: spawn pose + IMU heading correction), so the map is in hospital coordinates.
 - Reserve (do not create yet) the `/swarm/*` topics from the design: `heartbeat`, `leader`,
   `tasks`, `assign`, `pheromone`, `status`. Do not use any `/swarm/...` name for something else.
 
@@ -223,7 +233,7 @@ deadman (they rest at a non-zero value until first pressed).
 cd ~/swarm_ws && colcon build --symlink-install && source install/setup.bash
 ros2 launch hospital_swarm_bringup sim.launch.py            # Gazebo + 3 robots + bridges + RViz
 ros2 launch hospital_swarm_bringup teleop.launch.py         # Xbox control
-# options: sim.launch.py headless:=true rviz:=false world:=hospital_floor
+# options: sim.launch.py headless:=true rviz:=false world:=hospital_floor slam:=robot_1
 ```
 
 RViz config shows: all three robot models, their LiDAR scans in three colours, odometry trails,

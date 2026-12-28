@@ -14,6 +14,7 @@ setup(
         ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
         ('share/' + package_name + '/config', glob('config/*.yaml')),
         ('share/' + package_name + '/rviz', glob('rviz/*.rviz')),
+        ('share/' + package_name + '/maps', glob('maps/*')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -26,6 +27,7 @@ setup(
         'console_scripts': [
             'role_publisher = hospital_swarm_bringup.role_publisher:main',
             'floor_plan_publisher = hospital_swarm_bringup.floor_plan_publisher:main',
+            'imu_odometry = hospital_swarm_bringup.imu_odometry:main',
         ],
     },
 )

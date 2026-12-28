@@ -8,9 +8,8 @@ Changing the `role` parameter at runtime (ros2 param set) republishes it.
 
 from __future__ import annotations
 
+from hospital_swarm_bringup.node_runner import run_node
 from rcl_interfaces.msg import ParameterDescriptor, SetParametersResult
-import rclpy
-from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.parameter import Parameter
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
@@ -51,15 +50,7 @@ class RolePublisher(Node):
 
 
 def main(args: list[str] | None = None) -> None:
-    rclpy.init(args=args)
-    node = RolePublisher()
-    try:
-        rclpy.spin(node)
-    except (KeyboardInterrupt, ExternalShutdownException):
-        pass  # Ctrl-C or SIGTERM from ros2 launch: shut down quietly
-    finally:
-        node.destroy_node()
-        rclpy.try_shutdown()
+    run_node(RolePublisher, args)
 
 
 if __name__ == '__main__':

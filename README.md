@@ -5,7 +5,8 @@ delivery robots, each in its own namespace with a working LiDAR, all driven from
 controller (keyboard fallback). `robot_1` is the **master** (amber), `robot_2` and `robot_3` are
 **slaves** (teal). The role is data (`robots.yaml` → `/robot_N/role`), not code.
 
-Phase 1 only: no Nav2, SLAM, leader election, task allocation or mesh yet (see `CLAUDE.md`).
+One robot can map the floor with its LiDAR ([SLAM](#mapping-the-floor-slam)). Nav2, leader
+election, task allocation and the mesh are not in yet (see `CLAUDE.md`).
 
 ## Floor layout (30 m × 20 m, origin at the centre, follows slide 13 of the deck)
 
@@ -43,7 +44,8 @@ Ubuntu 24.04, ROS 2 Jazzy:
 sudo apt install ros-jazzy-ros-gz ros-jazzy-joy ros-jazzy-teleop-twist-keyboard \
   ros-jazzy-robot-state-publisher ros-jazzy-turtlebot3-description ros-jazzy-turtlebot3-msgs \
   ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-tf2-tools ros-jazzy-tf2-ros \
-  ros-jazzy-ros2launch ros-jazzy-launch-ros ros-jazzy-ros2cli-common-extensions xterm
+  ros-jazzy-ros2launch ros-jazzy-launch-ros ros-jazzy-ros2cli-common-extensions xterm \
+  ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server
 ```
 
 `ros-jazzy-ros-gz` brings Gazebo Harmonic (gz-sim 8) through the `gz_*_vendor` packages.
@@ -56,7 +58,7 @@ cd ~/capstone_ws
 source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install
 source install/setup.bash
-colcon test && colcon test-result --verbose     # 26 tests: unit + flake8 + pep257
+colcon test && colcon test-result --verbose     # 34 tests: unit + flake8 + pep257
 ```
 
 > **Rebuild after editing Python files.** The setuptools 84 in `~/.local` makes colcon *copy*
@@ -70,6 +72,7 @@ colcon test && colcon test-result --verbose     # 26 tests: unit + flake8 + pep2
 ros2 launch hospital_swarm_bringup sim.launch.py
 #   options: headless:=true  rviz:=false  world:=hospital_floor  gz_verbosity:=2
 #            robots_file:=/path/to/robots.yaml  gpu:=auto|nvidia|off
+#            slam:=robot_1  (map the floor with that robot, see below)
 
 # terminal 2: Xbox controller
 ros2 launch hospital_swarm_bringup teleop.launch.py
@@ -90,6 +93,61 @@ Add one line to `src/hospital_swarm_bringup/config/robots.yaml`, then rebuild:
 The SDF, bridge, TF, RViz displays and joystick robot list all follow automatically. A robot can
 also be added to a running sim with `spawn_robot.launch.py namespace:=robot_4 x:=... y:=...`.
 
+## Mapping the floor (SLAM)
+
+One robot builds a map from its LiDAR with [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox)
+while you drive it around:
+
+```bash
+# terminal 1: simulation + SLAM on robot_1 (any robot in robots.yaml works)
+ros2 launch hospital_swarm_bringup sim.launch.py slam:=robot_1
+
+# terminal 2: drive it. robot_1 is the robot the joystick and the keyboard start with
+ros2 launch hospital_swarm_bringup teleop.launch.py
+#   no controller:  ros2 launch hospital_swarm_bringup teleop.launch.py joy:=false keyboard:=true
+
+# terminal 3: save the map when it is complete, BEFORE stopping terminal 1
+ros2 run nav2_map_server map_saver_cli -f ~/capstone_ws/src/hospital_swarm_bringup/maps/my_map
+```
+
+RViz shows the map growing: white = free, black = wall or object, grey = not seen yet. The known
+floor plan is switched off while mapping; tick **Floor plan** in the Displays panel to compare.
+
+For a good map:
+
+- Go into every room and pass within about 3 m of every wall. The LiDAR reaches only 3.5 m.
+- Drive back through places you have already mapped. SLAM recognises them and removes the drift.
+- The other robots are mapped as obstacles where they stand. For a map without them, copy
+  `robots.yaml`, keep only the mapping robot, and add `robots_file:=/path/to/copy.yaml`.
+
+`maps/hospital_floor.yaml` (with its `.pgm`, and a `.png` to look at) was made this way, with
+`robot_1` alone on the floor and a script driving it 256 m through every room:
+
+![SLAM map of the hospital floor](src/hospital_swarm_bringup/maps/hospital_floor.png)
+
+This is the better of two such drives, checked against the world file:
+
+| Drive | Position error, average / max | Wall cells within 15 cm of a real wall |
+|---|---|---|
+| This map | 5 / 10 cm | 99.9 % |
+| Second drive, slightly different route | 9 / 22 cm | 93 % |
+
+Gazebo's IMU has a perfect heading, a real one drifts. Replaying a drive with about 1° of drift per
+20 minutes and 0.5 % wheel error gave 11 cm on average, 15 cm in the worst of 12 replays.
+
+How it fits in:
+
+- The map is in the hospital `map` frame, so it lines up with the Gazebo world and every robot can
+  use it. While `robot_1` maps, its static `map → robot_1/odom` is replaced by
+  `map → robot_1/odom_imu` (slam_toolbox: the drift correction) and `robot_1/odom_imu → robot_1/odom`
+  (`imu_odometry`). The other robots don't change.
+- `imu_odometry` takes the heading from `/robot_1/imu` instead of the wheels, as a real TurtleBot3
+  does. The wheels are off by 6° after a drive through every room, and with a 3.5 m LiDAR that sees
+  almost nothing in doorways and large rooms, SLAM cannot always repair that. `/robot_1/odom` itself
+  stays wheel odometry.
+- `config/slam.yaml` holds the tuning. The stock slam_toolbox values are made for LiDARs that see
+  20 m and don't work here; the comments say what was changed and why.
+
 ## Interfaces
 
 Per robot `N`, namespace `/robot_N`:
@@ -108,6 +166,11 @@ Shared: `/clock` (bridged once), `/tf` and `/tf_static` (every frame prefixed `r
 `map → robot_N/odom` at the spawn pose), `/teleop/active_robot` (`std_msgs/String`, latched),
 `/hospital/floor_plan` (`visualization_msgs/MarkerArray`, latched, for RViz). The `/swarm/*`
 names are reserved for Phase 2.
+
+With `slam:=robot_N`: `/map` (`nav_msgs/OccupancyGrid`, latched), `/map_metadata`,
+`/robot_N/pose` (`geometry_msgs/PoseWithCovarianceStamped`) and the `/robot_N/slam_toolbox/*`
+services. Save the map with `map_saver_cli` as shown above: slam_toolbox's own `save_map` service
+looks for the map in the robot's namespace and fails.
 
 ### GPU
 
@@ -140,7 +203,8 @@ truth to 0.0 cm / 0.0° after the full joystick test run.
 
 Gazebo's DiffDrive **keeps executing the last `cmd_vel` it received** (no timeout). If you
 command a robot with `ros2 topic pub`, finish with a zero message. The joystick node always sends
-zeros when it lets go of a robot.
+zeros when it lets go of a robot, and when the teleop launch is stopped (Ctrl-C) it sends a final
+zero to every robot.
 
 ## Xbox controller
 
@@ -188,7 +252,11 @@ Controller setup:
 | Robot drifts away from its odometry when turning | Floor μ too low or DiffDrive limits removed: see "Robot model" above |
 | `XML Element[gz_frame_id] ... not defined in SDF` warnings | Harmless. The stock TB3 model gives the same warning, and the frame is applied (`robot_N/base_scan`) |
 | Robot keeps driving after `ros2 topic pub` | Send a zero `cmd_vel` (DiffDrive has no timeout, see above) |
+| `slam:=... needs slam_toolbox` | `sudo apt install ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server` |
+| No `/map`, slam_toolbox drops every scan | `slam.launch.py` was started on its own. Use `sim.launch.py slam:=robot_1`, which also hands the robot's `map` transform over to SLAM |
+| Map stays grey in the middle of a large room | Expected: no wall within the LiDAR's 3.5 m, so nothing comes back to measure |
 | Joystick does nothing | Check that LB is held, `ros2 topic echo /joy` shows data, you're in the `input` group, and the e-stop is released (log says `EMERGENCY STOP`) |
+| `[ERROR] [gazebo-1]: process has died [... exit code -2 ...]` after Ctrl-C | Normal: Gazebo's `gz sim` wrapper exits through the signal. Every other process stops cleanly. Closing the Gazebo window stops the whole sim without that line |
 | Nothing happens after Ctrl-C of a background launch | Stray `gz sim` processes: `pkill -f hospital_floor.sdf` |
 | Two ROS installs (`~/ros2_jazzy` source build + `/opt/ros/jazzy`) | Works as long as `/opt/ros/jazzy` is sourced last. For a clean setup, source only `/opt/ros/jazzy` and this workspace |
 
