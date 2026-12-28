@@ -1,0 +1,305 @@
+id,class,centre_x_m,centre_y_m,area_m2,cells,nearest_object,nearest_m,reason
+1,FILL,-9.19,-1.12,7.505,3002,wall_4_c,0.75,no geometry within 15 cm
+2,FILL,10.56,-5.04,6.7825,2713,wall_12_c,1.39,no geometry within 15 cm
+3,FILL,-10.97,7.78,3.64,1456,pharm_island_c,0.28,no geometry within 15 cm
+4,FILL,-3.62,5.56,2.325,930,ward_iv0_base_c,0.78,no geometry within 15 cm
+5,FILL,12.32,-4.17,1.4,560,wall_12_c,1.51,no geometry within 15 cm
+6,FILL,-1.31,-6.08,1.2275,491,lab_island0_c,0.17,no geometry within 15 cm
+7,FILL,8.92,-4.32,0.455,182,wall_11_c,1.74,no geometry within 15 cm
+8,FILL,-7.89,-7.59,0.2925,117,ns_med_cabinet_c,1.21,no geometry within 15 cm
+9,FILL,12.24,-7.09,0.29,116,wall_3_c,2.3,no geometry within 15 cm
+10,FILL,-8.7,-8.23,0.1175,47,ns_med_cabinet_c,0.87,no geometry within 15 cm
+11,FILL,10.23,-0.92,0.0775,31,wall_11_c,1.13,no geometry within 15 cm
+12,FILL,0.64,7.01,0.075,30,ward_curtain_n2_c,0.42,no geometry within 15 cm
+13,FILL,-8.07,-8.16,0.0725,29,ns_med_cabinet_c,1.02,no geometry within 15 cm
+14,FILL,-9.01,-7.96,0.0625,25,ns_med_cabinet_c,1.17,no geometry within 15 cm
+15,FILL,-7.53,-7.1,0.06,24,ns_wheelchair_wheel_r_c,1.63,no geometry within 15 cm
+16,FILL,-0.74,5.38,0.045,18,ward_bed_s0_base_c,1.4,no geometry within 15 cm
+17,FILL,10.29,-1.81,0.045,18,wall_11_c,0.91,no geometry within 15 cm
+18,FILL,8.24,-4.46,0.045,18,wall_21_c,1.97,no geometry within 15 cm
+19,FILL,-12.03,-1.51,0.0425,17,wall_8_c,1.17,no geometry within 15 cm
+20,FILL,-8.27,-8.35,0.0425,17,ns_med_cabinet_c,0.92,no geometry within 15 cm
+21,FILL,-3.55,3.89,0.035,14,ward_wheelchair_wheel_r_c,1.49,no geometry within 15 cm
+22,FILL,-7.47,-1.51,0.035,14,wall_9_c,0.99,no geometry within 15 cm
+23,FILL,10.19,-1.65,0.035,14,wall_11_c,0.81,no geometry within 15 cm
+24,FILL,10.87,-1.66,0.0325,13,wall_12_c,0.89,no geometry within 15 cm
+25,FILL,10.04,-1.93,0.0325,13,wall_11_c,0.77,no geometry within 15 cm
+26,FILL,-4.47,5.11,0.03,12,ward_wheelchair_wheel_r_c,1.02,no geometry within 15 cm
+27,FILL,-1.99,5.1,0.0275,11,ward_bed_s0_base_c,1.54,no geometry within 15 cm
+28,FILL,-8.4,-8.4,0.0275,11,ns_med_cabinet_c,0.92,no geometry within 15 cm
+29,FILL,-0.1,5.29,0.025,10,ward_curtain_s0_c,1.28,no geometry within 15 cm
+30,FILL,-4.55,5.29,0.025,10,ward_wheelchair_wheel_r_c,1.18,no geometry within 15 cm
+31,FILL,-3.02,4.41,0.025,10,ward_bed_s0_base_c,1.97,no geometry within 15 cm
+32,FILL,11.15,-1.28,0.025,10,wall_12_c,0.78,no geometry within 15 cm
+33,FILL,-11.99,-1.81,0.025,10,wall_8_c,1.31,no geometry within 15 cm
+34,FILL,8.52,-3.94,0.025,10,wall_11_c,1.99,no geometry within 15 cm
+35,FILL,8.62,-4.43,0.025,10,wall_11_c,2.44,no geometry within 15 cm
+36,FILL,-9.04,-8.5,0.0225,9,ns_med_cabinet_c,0.92,no geometry within 15 cm
+37,FILL,-2.31,5.17,0.02,8,ward_iv0_base_c,1.71,no geometry within 15 cm
+38,FILL,-0.29,5.19,0.02,8,ward_bed_s0_base_c,1.35,no geometry within 15 cm
+39,FILL,-3.22,4.15,0.02,8,ward_wheelchair_wheel_r_c,1.89,no geometry within 15 cm
+40,FILL,11.34,-1.01,0.02,8,wall_12_c,0.84,no geometry within 15 cm
+41,FILL,-1.65,6.75,0.0175,7,ward_iv0_base_c,0.55,no geometry within 15 cm
+42,FILL,-7.48,-3.52,0.0175,7,ns_counter_c,0.69,no geometry within 15 cm
+43,FILL,0.25,5.35,0.015,6,ward_curtain_s0_c,1.28,no geometry within 15 cm
+44,FILL,-6.97,-4.8,0.015,6,ns_counter_c,0.89,no geometry within 15 cm
+45,FILL,9.32,-5.16,0.015,6,wall_21_c,3.06,no geometry within 15 cm
+46,FILL,-6.82,-5.52,0.015,6,ns_counter_c,1.22,no geometry within 15 cm
+47,FILL,-7.77,-7.96,0.015,6,ns_med_cabinet_c,1.41,no geometry within 15 cm
+48,FILL,-9.29,-8.1,0.015,6,ns_med_cabinet_c,1.28,no geometry within 15 cm
+49,FILL,-4.62,5.55,0.0125,5,ward_wheelchair_caster_r_c,1.41,no geometry within 15 cm
+50,FILL,10.26,-0.5,0.0125,5,wall_11_c,1.57,no geometry within 15 cm
+51,FILL,11.61,-4.86,0.0125,5,wall_12_c,3.04,no geometry within 15 cm
+52,FILL,-10.12,-8.6,0.0125,5,ns_med_cabinet_c,1.31,no geometry within 15 cm
+53,FILL,-9.39,-8.61,0.0125,5,ns_med_cabinet_c,0.89,no geometry within 15 cm
+54,FILL,-12.06,2.17,0.01,4,pharm_counter_c,0.41,no geometry within 15 cm
+55,FILL,-11.36,-1.11,0.01,4,wall_8_c,2.15,no geometry within 15 cm
+56,FILL,-10.76,-1.61,0.01,4,ns_counter_c,2.48,no geometry within 15 cm
+57,FILL,-0.36,-1.68,0.01,4,wall_10_c,0.59,no geometry within 15 cm
+58,FILL,10.99,-2.93,0.01,4,wall_12_c,1.56,no geometry within 15 cm
+59,FILL,-7.21,-4.26,0.01,4,ns_counter_c,0.69,no geometry within 15 cm
+60,FILL,1.02,-4.81,0.01,4,lab_island0_c,0.64,no geometry within 15 cm
+61,FILL,11.56,-6.55,0.01,4,charger1_c,3.23,no geometry within 15 cm
+62,FILL,-7.86,-6.78,0.01,4,ns_chair1_c,1.46,no geometry within 15 cm
+63,FILL,-9.57,-8.15,0.01,4,ns_med_cabinet_c,1.36,no geometry within 15 cm
+64,FILL,-4.43,6.26,0.0075,3,ward_curtain_n0_c,1.26,no geometry within 15 cm
+65,FILL,-4.43,6.09,0.0075,3,ward_curtain_n0_c,1.4,no geometry within 15 cm
+66,FILL,-4.7,5.81,0.0075,3,ward_wheelchair_caster_r_c,1.67,no geometry within 15 cm
+67,FILL,0.47,5.34,0.0075,3,ward_curtain_s0_c,1.24,no geometry within 15 cm
+68,FILL,-2.52,4.81,0.0075,3,ward_bed_s0_base_c,1.79,no geometry within 15 cm
+69,FILL,-8.95,0.68,0.0075,3,wall_5_c,0.85,no geometry within 15 cm
+70,FILL,4.38,-0.79,0.0075,3,wall_20_c,1.53,no geometry within 15 cm
+71,FILL,10.37,-1.51,0.0075,3,wall_11_c,1.26,no geometry within 15 cm
+72,FILL,-7.32,-3.84,0.0075,3,ns_counter_c,0.65,no geometry within 15 cm
+73,FILL,-13.28,-4.41,0.0075,3,ns_counter_ret_c,0.66,no geometry within 15 cm
+74,FILL,1.18,-5.24,0.0075,3,lab_island0_c,0.84,no geometry within 15 cm
+75,FILL,1.42,-5.76,0.0075,3,lab_island0_c,1.12,no geometry within 15 cm
+76,FILL,-6.8,-6.26,0.0075,3,ns_counter_c,1.76,no geometry within 15 cm
+77,FILL,9.3,-6.82,0.0075,3,charger0_c,2.95,no geometry within 15 cm
+78,FILL,-7.53,-7.41,0.0075,3,ns_wheelchair_caster_r_c,1.61,no geometry within 15 cm
+79,FILL,-12.05,-7.97,0.0075,3,ns_counter_ret_c,1.11,no geometry within 15 cm
+80,FILL,-11.42,-8.29,0.0075,3,ns_counter_ret_c,1.49,no geometry within 15 cm
+81,FILL,-10.47,-8.59,0.0075,3,wall_1_c,1.4,no geometry within 15 cm
+82,FILL,0.89,6.97,0.005,2,ward_curtain_n2_c,0.61,no geometry within 15 cm
+83,FILL,0.79,6.72,0.005,2,ward_curtain_n2_c,0.83,no geometry within 15 cm
+84,FILL,-2.13,5.47,0.005,2,ward_iv0_base_c,1.52,no geometry within 15 cm
+85,FILL,0.07,5.37,0.005,2,ward_curtain_s0_c,1.41,no geometry within 15 cm
+86,FILL,-0.43,5.32,0.005,2,ward_bed_s0_base_c,1.55,no geometry within 15 cm
+87,FILL,0.12,5.22,0.005,2,ward_curtain_s0_c,1.25,no geometry within 15 cm
+88,FILL,-3.31,4.04,0.005,2,ward_wheelchair_wheel_r_c,1.94,no geometry within 15 cm
+89,FILL,9.37,0.97,0.005,2,wall_7_c,0.94,no geometry within 15 cm
+90,FILL,-8.26,-0.13,0.005,2,wall_5_c,1.66,no geometry within 15 cm
+91,FILL,4.79,-0.78,0.005,2,wall_21_c,1.5,no geometry within 15 cm
+92,FILL,11.19,-1.13,0.005,2,wall_12_c,0.95,no geometry within 15 cm
+93,FILL,-12.26,-3.11,0.005,2,ns_counter_ret_c,1.04,no geometry within 15 cm
+94,FILL,10.44,-3.18,0.005,2,wall_11_c,1.98,no geometry within 15 cm
+95,FILL,-7.41,-3.71,0.005,2,ns_counter_c,0.65,no geometry within 15 cm
+96,FILL,8.42,-3.93,0.005,2,wall_11_c,2.14,no geometry within 15 cm
+97,FILL,11.42,-4.83,0.005,2,wall_12_c,3.13,no geometry within 15 cm
+98,FILL,11.52,-4.83,0.005,2,wall_12_c,3.11,no geometry within 15 cm
+99,FILL,9.67,-4.93,0.005,2,wall_11_c,3.2,no geometry within 15 cm
+100,FILL,-11.31,-5.83,0.005,2,ns_chair0_c,0.42,no geometry within 15 cm
+101,FILL,-11.61,-5.98,0.005,2,ns_counter_ret_c,0.29,no geometry within 15 cm
+102,FILL,-11.31,-5.98,0.005,2,ns_chair0_c,0.52,no geometry within 15 cm
+103,FILL,-8.21,-6.78,0.005,2,ns_chair1_c,1.34,no geometry within 15 cm
+104,FILL,-12.96,-7.11,0.005,2,ns_counter_ret_c,0.41,no geometry within 15 cm
+105,FILL,-7.66,-7.23,0.005,2,ns_wheelchair_wheel_r_c,1.85,no geometry within 15 cm
+106,FILL,-12.78,-7.33,0.005,2,ns_counter_ret_c,0.49,no geometry within 15 cm
+107,FILL,-7.33,-7.38,0.005,2,ns_wheelchair_wheel_r_c,1.52,no geometry within 15 cm
+108,FILL,-12.53,-7.58,0.005,2,ns_counter_ret_c,0.71,no geometry within 15 cm
+109,FILL,-8.48,-8.08,0.005,2,ns_med_cabinet_c,1.37,no geometry within 15 cm
+110,FILL,-8.53,-8.33,0.005,2,ns_med_cabinet_c,1.12,no geometry within 15 cm
+111,FILL,-9.73,-8.38,0.005,2,ns_med_cabinet_c,1.24,no geometry within 15 cm
+112,FILL,-9.18,-8.38,0.005,2,ns_med_cabinet_c,1.07,no geometry within 15 cm
+113,FILL,-8.13,-8.38,0.005,2,ns_med_cabinet_c,1.07,no geometry within 15 cm
+114,FILL,-8.83,-8.53,0.005,2,ns_med_cabinet_c,0.92,no geometry within 15 cm
+115,FILL,-8.48,-8.53,0.005,2,ns_med_cabinet_c,0.92,no geometry within 15 cm
+116,FILL,-10.23,8.69,0.0025,1,pharm_shelf_n2_c,0.62,no geometry within 15 cm
+117,FILL,-11.88,8.24,0.0025,1,pharm_shelf_n1_c,1.06,no geometry within 15 cm
+118,FILL,-1.53,6.89,0.0025,1,ward_iv0_base_c,0.63,no geometry within 15 cm
+119,FILL,0.47,6.79,0.0025,1,ward_curtain_n2_c,0.8,no geometry within 15 cm
+120,FILL,-1.78,6.69,0.0025,1,ward_iv0_base_c,0.54,no geometry within 15 cm
+121,FILL,-4.18,6.39,0.0025,1,ward_curtain_n0_c,1.16,no geometry within 15 cm
+122,FILL,-4.33,6.34,0.0025,1,ward_curtain_n0_c,1.2,no geometry within 15 cm
+123,FILL,-4.28,6.24,0.0025,1,ward_curtain_n0_c,1.3,no geometry within 15 cm
+124,FILL,-4.58,6.14,0.0025,1,ward_curtain_n0_c,1.42,no geometry within 15 cm
+125,FILL,-4.63,6.04,0.0025,1,ward_curtain_n0_c,1.53,no geometry within 15 cm
+126,FILL,-4.73,5.94,0.0025,1,ward_curtain_n0_c,1.65,no geometry within 15 cm
+127,FILL,-4.48,5.94,0.0025,1,ward_curtain_n0_c,1.61,no geometry within 15 cm
+128,FILL,-4.43,5.54,0.0025,1,ward_wheelchair_caster_r_c,1.59,no geometry within 15 cm
+129,FILL,0.92,5.54,0.0025,1,ward_curtain_s0_c,1.49,no geometry within 15 cm
+130,FILL,-1.08,5.39,0.0025,1,ward_bed_s0_base_c,1.66,no geometry within 15 cm
+131,FILL,-0.33,5.39,0.0025,1,ward_bed_s0_base_c,1.65,no geometry within 15 cm
+132,FILL,0.82,5.39,0.0025,1,ward_curtain_s0_c,1.33,no geometry within 15 cm
+133,FILL,0.37,5.24,0.0025,1,ward_curtain_s0_c,1.21,no geometry within 15 cm
+134,FILL,-4.93,5.14,0.0025,1,ward_wheelchair_caster_r_c,0.99,no geometry within 15 cm
+135,FILL,-1.83,5.09,0.0025,1,ward_bed_s0_base_c,1.57,no geometry within 15 cm
+136,FILL,-0.53,5.14,0.0025,1,ward_bed_s0_base_c,1.4,no geometry within 15 cm
+137,FILL,-0.43,5.14,0.0025,1,ward_bed_s0_base_c,1.4,no geometry within 15 cm
+138,FILL,0.17,5.09,0.0025,1,ward_curtain_s0_c,1.14,no geometry within 15 cm
+139,FILL,-4.78,4.94,0.0025,1,ward_wheelchair_caster_r_c,0.9,no geometry within 15 cm
+140,FILL,-2.63,4.79,0.0025,1,ward_bed_s0_base_c,1.91,no geometry within 15 cm
+141,FILL,-2.28,4.84,0.0025,1,ward_bed_s0_base_c,1.66,no geometry within 15 cm
+142,FILL,-2.88,4.74,0.0025,1,ward_bed_s0_base_c,2.1,no geometry within 15 cm
+143,FILL,-2.73,4.59,0.0025,1,ward_bed_s0_base_c,1.89,no geometry within 15 cm
+144,FILL,-2.98,4.29,0.0025,1,ward_bed_s0_base_c,2.02,no geometry within 15 cm
+145,FILL,3.77,1.99,0.0025,1,wall_14_c,0.15,no geometry within 15 cm
+146,FILL,-9.58,1.69,0.0025,1,wall_5_c,0.63,no geometry within 15 cm
+147,FILL,-9.08,0.94,0.0025,1,wall_5_c,0.62,no geometry within 15 cm
+148,FILL,9.52,0.79,0.0025,1,wall_7_c,1.0,no geometry within 15 cm
+149,FILL,2.77,-0.81,0.0025,1,wall_10_c,0.84,no geometry within 15 cm
+150,FILL,-11.68,-0.91,0.0025,1,wall_8_c,1.94,no geometry within 15 cm
+151,FILL,-11.28,-1.31,0.0025,1,wall_8_c,2.2,no geometry within 15 cm
+152,FILL,9.82,-1.56,0.0025,1,wall_11_c,0.76,no geometry within 15 cm
+153,FILL,-0.73,-1.66,0.0025,1,wall_9_c,0.41,no geometry within 15 cm
+154,FILL,9.72,-1.71,0.0025,1,wall_11_c,0.66,no geometry within 15 cm
+155,FILL,9.67,-2.91,0.0025,1,wall_11_c,1.3,no geometry within 15 cm
+156,FILL,10.07,-3.01,0.0025,1,wall_11_c,1.6,no geometry within 15 cm
+157,FILL,8.42,-4.06,0.0025,1,wall_21_c,2.27,no geometry within 15 cm
+158,FILL,-13.18,-4.21,0.0025,1,ns_counter_ret_c,0.56,no geometry within 15 cm
+159,FILL,9.77,-4.21,0.0025,1,wall_11_c,2.55,no geometry within 15 cm
+160,FILL,9.47,-4.46,0.0025,1,wall_11_c,2.73,no geometry within 15 cm
+161,FILL,9.47,-4.56,0.0025,1,wall_11_c,2.83,no geometry within 15 cm
+162,FILL,1.12,-5.01,0.0025,1,lab_island0_c,0.79,no geometry within 15 cm
+163,FILL,9.47,-4.96,0.0025,1,wall_11_c,3.22,no geometry within 15 cm
+164,FILL,11.47,-4.96,0.0025,1,wall_12_c,3.27,no geometry within 15 cm
+165,FILL,11.67,-5.11,0.0025,1,wall_3_c,3.34,no geometry within 15 cm
+166,FILL,-11.18,-5.46,0.0025,1,ns_chair0_c,0.21,no geometry within 15 cm
+167,FILL,-6.73,-5.46,0.0025,1,ns_counter_c,1.35,no geometry within 15 cm
+168,FILL,-4.13,-5.56,0.0025,1,wall_19_c,0.71,no geometry within 15 cm
+169,FILL,-6.78,-5.86,0.0025,1,ns_counter_c,1.54,no geometry within 15 cm
+170,FILL,11.62,-6.31,0.0025,1,wall_3_c,3.39,no geometry within 15 cm
+171,FILL,-9.68,-6.51,0.0025,1,ns_chair1_c,0.92,no geometry within 15 cm
+172,FILL,-9.68,-6.66,0.0025,1,ns_chair1_c,1.06,no geometry within 15 cm
+173,FILL,-8.08,-6.86,0.0025,1,ns_chair1_c,1.48,no geometry within 15 cm
+174,FILL,-8.38,-7.01,0.0025,1,ns_chair1_c,1.45,no geometry within 15 cm
+175,FILL,-7.78,-6.96,0.0025,1,ns_chair1_c,1.74,no geometry within 15 cm
+176,FILL,-8.28,-7.06,0.0025,1,ns_chair1_c,1.54,no geometry within 15 cm
+177,FILL,-8.13,-7.21,0.0025,1,ns_chair1_c,1.74,no geometry within 15 cm
+178,FILL,-8.18,-7.31,0.0025,1,ns_chair1_c,1.81,no geometry within 15 cm
+179,FILL,-8.08,-7.31,0.0025,1,ns_chair1_c,1.85,no geometry within 15 cm
+180,FILL,-8.73,-7.51,0.0025,1,ns_chair1_c,1.82,no geometry within 15 cm
+181,FILL,-8.28,-7.66,0.0025,1,ns_med_cabinet_c,1.82,no geometry within 15 cm
+182,FILL,-7.83,-7.76,0.0025,1,ns_med_cabinet_c,1.71,no geometry within 15 cm
+183,FILL,-8.38,-7.91,0.0025,1,ns_med_cabinet_c,1.57,no geometry within 15 cm
+184,FILL,-11.53,-8.21,0.0025,1,ns_counter_ret_c,1.42,no geometry within 15 cm
+185,FILL,-9.33,-8.31,0.0025,1,ns_med_cabinet_c,1.19,no geometry within 15 cm
+186,FILL,-9.63,-8.41,0.0025,1,ns_med_cabinet_c,1.2,no geometry within 15 cm
+187,FILL,-9.28,-8.41,0.0025,1,ns_med_cabinet_c,1.09,no geometry within 15 cm
+188,FILL,-10.88,-8.51,0.0025,1,wall_1_c,1.51,no geometry within 15 cm
+189,FILL,6.37,-9.66,0.0025,1,wall_21_c,0.19,no geometry within 15 cm
+190,FILL,6.42,-9.76,0.0025,1,wall_1_c,0.17,no geometry within 15 cm
+191,RESCAN,-9.94,-5.59,1.23,492,ns_chair1_c,0.15,"open floor, but joined to ns_chair0_c, ns_chair1_c"
+192,RESCAN,-13.22,2.16,1.105,442,pharm_counter_c,0.15,"open floor, but joined to corr_bench_c, pharm_counter_c"
+193,RESCAN,-11.5,-5.3,0.265,106,ns_counter_c,0.17,"open floor, but joined to ns_chair0_c, ns_chair1_c"
+194,RESCAN,2.63,-2.04,0.0825,33,lab_fridge_c,0.16,"open floor, but joined to lab_fridge_c, wall_10_c"
+195,RESCAN,3.85,2.17,0.02,8,wall_14_c,0.15,"open floor, but joined to iso_ppe_cabinet_c, wall_14_c"
+196,RESCAN,-11.13,-5.76,0.01,4,ns_chair0_c,0.17,"open floor, but joined to ns_chair0_c, ns_chair1_c"
+197,RESCAN,1.22,1.99,0.0075,3,wall_6_c,0.19,"open floor, but joined to wall_6_c"
+198,RESCAN,-11.15,-5.61,0.0075,3,ns_chair0_c,0.17,"open floor, but joined to ns_chair0_c, ns_chair1_c"
+199,RESCAN,-11.08,-5.23,0.005,2,ns_chair0_c,0.18,"open floor, but joined to ns_chair0_c, ns_chair1_c"
+200,RESCAN,-5.36,-9.06,0.005,2,ns_wheelchair_wheel_l_c,0.2,"open floor, but joined to ns_wheelchair_wheel_l_c"
+201,RESCAN,-11.13,-5.36,0.0025,1,ns_chair0_c,0.18,"open floor, but joined to ns_chair0_c, ns_chair1_c"
+202,KEEP,-6.36,9.31,10.62,4248,ward_bed_n0_base_c,-0.47,"inside/at pharm_shelf_n0_c, pharm_shelf_n1_c, pharm_shelf_n2_c +8"
+203,KEEP,0.16,-9.73,9.8375,3935,lab_bench_wall_c,-0.35,"inside/at charger0_c, charger1_c, charger2_c +6"
+204,KEEP,1.75,2.63,6.425,2570,ward_bed_s1_base_c,-0.46,"inside/at iso_ppe_cabinet_c, wall_14_c, wall_6_c +4"
+205,KEEP,-13.98,2.2,6.155,2462,pharm_counter_c,-0.29,"inside/at corr_bench_c, pharm_counter_c, pharm_shelf_w0_c +5"
+206,KEEP,-10.72,-4.95,5.0225,2009,ns_counter_ret_c,-0.34,"inside/at ns_chair0_c, ns_chair1_c, ns_counter_c +1"
+207,KEEP,-1.39,-5.04,2.44,976,lab_island0_c,-0.39,inside/at lab_island0_c
+208,KEEP,-1.35,-7.23,2.4175,967,lab_island1_c,-0.39,inside/at lab_island1_c
+209,KEEP,6.45,9.07,2.01,804,iso_bed_1_base_c,-0.47,"inside/at iso_bed_1_base_c, iso_bed_1_table_c, wall_0_c"
+210,KEEP,2.02,9.07,1.965,786,ward_bed_n3_base_c,-0.47,"inside/at wall_0_c, ward_bed_n3_base_c, ward_bed_n3_table_c"
+211,KEEP,12.14,8.97,1.795,718,iso_bed_2_base_c,-0.47,inside/at iso_bed_2_base_c
+212,KEEP,-10.91,6.29,1.5675,627,pharm_island_c,-0.29,inside/at pharm_island_c
+213,KEEP,14.6,3.17,0.755,302,iso_sink_c,-0.28,"inside/at iso_sink_c, wall_3_c"
+214,KEEP,2.66,-2.44,0.74,296,lab_fridge_c,-0.34,"inside/at lab_fridge_c, wall_10_c, wall_20_c"
+215,KEEP,3.32,-6.02,0.6825,273,lift_bench_c,-0.19,"inside/at lift_bench_c, wall_20_c"
+216,KEEP,9.4,5.13,0.445,178,wall_16_c,-0.06,"inside/at wall_16_c, wall_18_c"
+217,KEEP,12.71,1.71,0.415,166,wall_7_c,-0.07,inside/at wall_7_c
+218,KEEP,-3.76,-1.76,0.26,104,wall_9_c,-0.07,"inside/at wall_19_c, wall_9_c"
+219,KEEP,12.88,9.72,0.2075,83,iso_bed_2_table_c,-0.21,"inside/at iso_bed_2_base_c, iso_bed_2_table_c, wall_0_c"
+220,KEEP,7.59,2.13,0.19,76,iso_bin_c,-0.23,inside/at iso_bin_c
+221,KEEP,4.33,4.68,0.145,58,wall_15_c,-0.07,"inside/at wall_14_c, wall_15_c"
+222,KEEP,13.9,4.74,0.1375,55,wall_17_c,-0.07,"inside/at wall_17_c, wall_3_c"
+223,KEEP,13.59,-1.66,0.135,54,wall_12_c,-0.07,inside/at wall_12_c
+224,KEEP,-7.17,1.64,0.12,48,wall_5_c,-0.07,inside/at wall_5_c
+225,KEEP,-6.93,5.07,0.095,38,wall_13_c,-0.04,inside/at wall_13_c
+226,KEEP,9.2,9.51,0.08,32,wall_18_c,-0.04,"inside/at wall_0_c, wall_18_c"
+227,KEEP,6.89,-1.71,0.08,32,wall_11_c,-0.07,inside/at wall_11_c
+228,KEEP,14.92,9.32,0.065,26,wall_3_c,0.01,inside/at wall_3_c
+229,KEEP,9.22,7.84,0.0325,13,wall_18_c,-0.03,inside/at wall_18_c
+230,KEEP,14.92,7.92,0.025,10,wall_3_c,0.02,inside/at wall_3_c
+231,KEEP,-5.91,3.87,0.0225,9,ward_wheelchair_wheel_l_c,0.02,inside/at ward_wheelchair_wheel_l_c
+232,KEEP,-5.56,-8.99,0.0225,9,ns_wheelchair_wheel_l_c,0.0,inside/at ns_wheelchair_wheel_l_c
+233,KEEP,14.92,8.42,0.02,8,wall_3_c,0.02,inside/at wall_3_c
+234,KEEP,14.92,7.19,0.0175,7,wall_3_c,0.02,inside/at wall_3_c
+235,KEEP,-8.5,1.62,0.0175,7,wall_5_c,-0.06,inside/at wall_5_c
+236,KEEP,8.14,-1.71,0.015,6,wall_11_c,-0.06,inside/at wall_11_c
+237,KEEP,-6.93,6.19,0.0125,5,wall_13_c,-0.03,inside/at wall_13_c
+238,KEEP,-5.4,3.9,0.0125,5,ward_wheelchair_seat_c,-0.09,inside/at ward_wheelchair_seat_c
+239,KEEP,3.24,9.94,0.01,4,wall_0_c,-0.03,inside/at wall_0_c
+240,KEEP,3.54,9.94,0.01,4,wall_14_c,-0.04,"inside/at wall_0_c, wall_14_c"
+241,KEEP,9.22,8.47,0.01,4,wall_18_c,-0.03,inside/at wall_18_c
+242,KEEP,14.92,6.32,0.01,4,wall_3_c,0.03,inside/at wall_3_c
+243,KEEP,14.92,5.52,0.01,4,wall_3_c,0.03,inside/at wall_3_c
+244,KEEP,-8.73,1.6,0.01,4,wall_5_c,-0.06,inside/at wall_5_c
+245,KEEP,-11.06,-10.06,0.01,4,wall_1_c,-0.04,inside/at wall_1_c
+246,KEEP,-10.71,-10.06,0.01,4,wall_1_c,-0.05,inside/at wall_1_c
+247,KEEP,1.22,9.94,0.0075,3,wall_0_c,-0.04,inside/at wall_0_c
+248,KEEP,3.77,9.94,0.0075,3,wall_0_c,-0.03,inside/at wall_0_c
+249,KEEP,-6.98,8.54,0.0075,3,wall_13_c,-0.07,inside/at wall_13_c
+250,KEEP,14.92,6.54,0.0075,3,wall_3_c,0.03,inside/at wall_3_c
+251,KEEP,1.37,1.99,0.0075,3,ward_bed_s1_base_c,0.1,inside/at ward_bed_s1_base_c
+252,KEEP,7.87,-1.71,0.0075,3,wall_11_c,-0.06,inside/at wall_11_c
+253,KEEP,-12.38,-10.06,0.0075,3,wall_1_c,-0.04,inside/at wall_1_c
+254,KEEP,-11.63,-10.06,0.0075,3,wall_1_c,-0.04,inside/at wall_1_c
+255,KEEP,0.84,9.94,0.005,2,wall_0_c,-0.05,inside/at wall_0_c
+256,KEEP,-6.98,8.82,0.005,2,wall_13_c,-0.06,inside/at wall_13_c
+257,KEEP,9.22,8.27,0.005,2,wall_18_c,-0.03,inside/at wall_18_c
+258,KEEP,14.92,7.57,0.005,2,wall_3_c,0.02,inside/at wall_3_c
+259,KEEP,14.92,6.82,0.005,2,wall_3_c,0.02,inside/at wall_3_c
+260,KEEP,14.92,5.17,0.005,2,wall_3_c,0.03,inside/at wall_3_c
+261,KEEP,-6.93,4.02,0.005,2,wall_13_c,-0.04,inside/at wall_13_c
+262,KEEP,12.14,-1.66,0.005,2,wall_12_c,-0.06,inside/at wall_12_c
+263,KEEP,6.24,-9.68,0.005,2,wall_21_c,0.04,inside/at wall_21_c
+264,KEEP,-11.91,-10.06,0.005,2,wall_1_c,-0.04,inside/at wall_1_c
+265,KEEP,-11.31,-10.06,0.005,2,wall_1_c,-0.04,inside/at wall_1_c
+266,KEEP,3.97,9.94,0.0025,1,wall_0_c,-0.03,inside/at wall_0_c
+267,KEEP,4.12,9.94,0.0025,1,wall_0_c,-0.03,inside/at wall_0_c
+268,KEEP,-14.88,9.29,0.0025,1,wall_2_c,0.04,inside/at wall_2_c
+269,KEEP,-14.88,8.99,0.0025,1,wall_2_c,0.04,inside/at wall_2_c
+270,KEEP,-6.98,8.99,0.0025,1,wall_13_c,-0.06,inside/at wall_13_c
+271,KEEP,9.22,8.79,0.0025,1,wall_18_c,-0.04,inside/at wall_18_c
+272,KEEP,9.22,8.64,0.0025,1,wall_18_c,-0.03,inside/at wall_18_c
+273,KEEP,14.92,7.44,0.0025,1,wall_3_c,0.02,inside/at wall_3_c
+274,KEEP,-6.93,6.89,0.0025,1,wall_13_c,-0.02,inside/at wall_13_c
+275,KEEP,14.92,6.94,0.0025,1,wall_3_c,0.02,inside/at wall_3_c
+276,KEEP,14.92,6.69,0.0025,1,wall_3_c,0.03,inside/at wall_3_c
+277,KEEP,-6.93,6.64,0.0025,1,wall_13_c,-0.03,inside/at wall_13_c
+278,KEEP,14.92,6.04,0.0025,1,wall_3_c,0.03,inside/at wall_3_c
+279,KEEP,14.92,5.94,0.0025,1,wall_3_c,0.03,inside/at wall_3_c
+280,KEEP,14.92,5.74,0.0025,1,wall_3_c,0.03,inside/at wall_3_c
+281,KEEP,14.92,4.44,0.0025,1,wall_3_c,0.04,inside/at wall_3_c
+282,KEEP,-6.93,3.89,0.0025,1,wall_13_c,-0.04,inside/at wall_13_c
+283,KEEP,1.22,1.89,0.0025,1,wall_6_c,0.14,inside/at wall_6_c
+284,KEEP,3.67,1.94,0.0025,1,wall_14_c,0.05,inside/at wall_14_c
+285,KEEP,-12.83,1.79,0.0025,1,wall_4_c,0.11,inside/at wall_4_c
+286,KEEP,-8.33,1.59,0.0025,1,wall_5_c,-0.04,inside/at wall_5_c
+287,KEEP,8.37,-1.71,0.0025,1,wall_11_c,-0.06,inside/at wall_11_c
+288,KEEP,8.52,-1.71,0.0025,1,wall_11_c,-0.06,inside/at wall_11_c
+289,KEEP,8.67,-1.71,0.0025,1,wall_11_c,-0.06,inside/at wall_11_c
+290,KEEP,-4.88,-1.96,0.0025,1,wall_19_c,-0.02,inside/at wall_19_c
+291,KEEP,-4.88,-2.06,0.0025,1,wall_19_c,-0.02,inside/at wall_19_c
+292,KEEP,-4.88,-2.16,0.0025,1,wall_19_c,-0.02,inside/at wall_19_c
+293,KEEP,-4.88,-2.41,0.0025,1,wall_19_c,-0.02,inside/at wall_19_c
+294,KEEP,-4.88,-2.81,0.0025,1,wall_19_c,-0.02,inside/at wall_19_c
+295,KEEP,-4.88,-3.21,0.0025,1,wall_19_c,-0.03,inside/at wall_19_c
+296,KEEP,-4.83,-6.26,0.0025,1,wall_19_c,0.01,inside/at wall_19_c
+297,KEEP,-4.83,-6.46,0.0025,1,wall_19_c,0.01,inside/at wall_19_c
+298,KEEP,6.02,-7.26,0.0025,1,wall_21_c,-0.0,inside/at wall_21_c
+299,KEEP,-13.08,-10.06,0.0025,1,wall_1_c,-0.03,inside/at wall_1_c
+300,KEEP,-12.78,-10.06,0.0025,1,wall_1_c,-0.04,inside/at wall_1_c
+301,KEEP,-12.18,-10.06,0.0025,1,wall_1_c,-0.04,inside/at wall_1_c
+302,KEEP,-12.03,-10.06,0.0025,1,wall_1_c,-0.04,inside/at wall_1_c
+303,KEEP,-11.78,-10.06,0.0025,1,wall_1_c,-0.04,inside/at wall_1_c
+304,KEEP,-11.43,-10.06,0.0025,1,wall_1_c,-0.04,inside/at wall_1_c

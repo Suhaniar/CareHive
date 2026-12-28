@@ -1,0 +1,29 @@
+# LQR controller and safety check. Speeds stay below the robot's limits (0.26 m/s, 1.82 rad/s).
+/**:
+  ros__parameters:
+    # LQR weights: a larger q corrects that error harder, a larger r_turn steers more gently.
+    q_lateral: 4.0            # on (distance from the path [m])^2
+    q_heading: 1.0            # on (heading error [rad])^2
+    r_turn: 1.0               # on (turn rate [rad/s])^2
+
+    max_speed: 0.22           # [m/s]
+    min_speed: 0.04           # [m/s] so it does not creep for ever at the end
+    max_turn: 1.2             # [rad/s]
+    bend_turn: 0.6            # [rad/s] turn rate allowed in bends; slows the robot down there
+    accel: 0.4                # [m/s^2]
+    decel: 0.15               # [m/s^2]
+    turn_accel: 1.5           # [rad/s^2]
+    spin_start: 0.8           # [rad] heading error above which it turns on the spot
+    spin_stop: 0.1            # [rad]
+    goal_yaw_tolerance: 0.05  # [rad]
+
+    goal_tolerance: 0.15      # [m] farther away than this at the end = failed
+    # Safety: LiDAR points closer than half_width to the path ahead slow the robot, then stop it.
+    half_width: 0.19          # [m] the Waffle is 0.31 m wide
+    stop_distance: 0.30       # [m] along the path, from the robot's centre
+    slow_distance: 0.80       # [m]
+    look_ahead: 2.0           # [m] an obstacle within this distance triggers a new path
+    max_lateral: 0.35         # [m] farther from the path than this: plan again
+    replan_period: 2.0        # [s] shortest time between two plans
+    blocked_timeout: 30.0     # [s] give up after standing still this long
+    sensor_timeout: 1.0       # [s] stop if the scan or the position is older

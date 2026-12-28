@@ -1,0 +1,20 @@
+PHARMACY: OK 72s | true miss 16 cm | position err mean 15 max 22 cm | off path mean 1.8 max 4.0 cm | nearest object 0.73 m
+ISOLATION 1: OK 140s | true miss 9 cm | position err mean 11 max 19 cm | off path mean 1.7 max 4.5 cm | nearest object 0.57 m
+LAB: OK 95s | true miss 9 cm | position err mean 7 max 11 cm | off path mean 1.6 max 4.4 cm | nearest object 0.58 m
+ISOLATION 2: OK 93s | true miss 10 cm | position err mean 8 max 13 cm | off path mean 1.6 max 3.4 cm | nearest object 0.58 m
+NURSE STATION: OK 129s | true miss 22 cm | position err mean 11 max 24 cm | off path mean 1.7 max 4.2 cm | nearest object 0.56 m
+CHARGING BAY: OK 125s | true miss 11 cm | position err mean 14 max 29 cm | off path mean 1.7 max 4.6 cm | nearest object 0.52 m
+WARD A: OK 127s | true miss 12 cm | position err mean 9 max 17 cm | off path mean 1.7 max 4.8 cm | nearest object 0.74 m
+LIFT: OK 104s | true miss 3 cm | position err mean 9 max 17 cm | off path mean 1.6 max 3.7 cm | nearest object 0.71 m
+ANTEROOM: OK 70s | true miss 6 cm | position err mean 6 max 14 cm | off path mean 1.7 max 4.6 cm | nearest object 0.63 m
+MAIN CORRIDOR: OK 59s | true miss 12 cm | position err mean 5 max 11 cm | off path mean 1.6 max 3.1 cm | nearest object 0.69 m
+NURSE STATION: OK 55s | true miss 18 cm | position err mean 12 max 19 cm | off path mean 1.7 max 4.0 cm | nearest object 0.81 m
+PHARMACY: OK 40s | true miss 18 cm | position err mean 20 max 25 cm | off path mean 1.8 max 4.9 cm | nearest object 0.69 m
+WARD A: OK 68s | true miss 13 cm | position err mean 15 max 20 cm | off path mean 2.0 max 5.9 cm | nearest object 0.69 m
+LAB: OK 65s | true miss 10 cm | position err mean 11 max 16 cm | off path mean 1.8 max 4.8 cm | nearest object 0.69 m
+LIFT: OK 69s | true miss 7 cm | position err mean 5 max 11 cm | off path mean 1.7 max 5.2 cm | nearest object 0.69 m
+CHARGING BAY: OK 86s | true miss 10 cm | position err mean 6 max 11 cm | off path mean 1.7 max 4.4 cm | nearest object 0.80 m
+ISOLATION 2: OK 73s | true miss 10 cm | position err mean 8 max 11 cm | off path mean 1.8 max 5.6 cm | nearest object 0.59 m
+ISOLATION 1: OK 54s | true miss 8 cm | position err mean 8 max 12 cm | off path mean 1.8 max 4.4 cm | nearest object 0.59 m
+ANTEROOM: OK 29s | true miss 5 cm | position err mean 7 max 10 cm | off path mean 1.6 max 3.2 cm | nearest object 0.58 m
+MAIN CORRIDOR: OK 60s | true miss 10 cm | position err mean 7 max 12 cm | off path mean 1.7 max 4.3 cm | nearest object 0.66 m

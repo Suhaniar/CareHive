@@ -53,15 +53,26 @@ def slam_map_display() -> dict[str, Any]:
     }
 
 
-def build_rviz_config(base: dict[str, Any], fleet: Fleet, slam: bool = False) -> dict[str, Any]:
+def navigation_displays(robot: str) -> list[dict[str, Any]]:
+    grid = slam_map_display()
+    grid['Name'] = 'Navigation map'
+    return [grid, {
+        'Class': 'rviz_default_plugins/Path', 'Name': f'{robot} path', 'Enabled': True,
+        'Topic': _topic(f'/{robot}/nav_path', durability='Transient Local'),
+        'Color': '30; 160; 60', 'Line Style': 'Billboards', 'Line Width': 0.06, 'Alpha': 1,
+    }]
+
+
+def build_rviz_config(base: dict[str, Any], fleet: Fleet, slam: bool = False,
+                      navigator: str = '') -> dict[str, Any]:
     cfg = copy.deepcopy(base)
     displays = cfg['Visualization Manager']['Displays']
-    if slam:
-        # The known floor plan would cover the map being built. Tick it in RViz to compare.
+    if slam or navigator:
+        # The floor plan would cover the robot's own map. Tick it in RViz to compare.
         for display in displays:
             if display['Name'] == 'Floor plan':
                 display['Enabled'] = False
-        displays.append(slam_map_display())
+        displays += navigation_displays(navigator) if navigator else [slam_map_display()]
     for i, robot in enumerate(fleet.robots):
         displays.extend(robot_displays(robot.name, PALETTE[i % len(PALETTE)]))
     return cfg

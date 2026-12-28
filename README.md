@@ -1,12 +1,32 @@
-# Hospital Swarm Simulation — Phase 1
+# Hospital Swarm Simulation
 
 ROS 2 Jazzy + Gazebo Harmonic simulation of one hospital floor with three TurtleBot3 Waffle
 delivery robots, each in its own namespace with a working LiDAR, all driven from one Xbox
 controller (keyboard fallback). `robot_1` is the **master** (amber), `robot_2` and `robot_3` are
 **slaves** (teal). The role is data (`robots.yaml` → `/robot_N/role`), not code.
 
-One robot can map the floor with its LiDAR ([SLAM](#mapping-the-floor-slam)). Nav2, leader
-election, task allocation and the mesh are not in yet (see `CLAUDE.md`).
+One robot can map the floor with its LiDAR ([SLAM](#mapping-the-floor-slam)), and one robot can drive
+itself to a named place ([navigation](#driving-to-a-named-place)).
+
+## Status (2026-12-28)
+
+| Part | State |
+|---|---|
+| Hospital world, 3 robots with LiDAR, roles | ✅ done |
+| Xbox teleop | ✅ passes with simulated button presses; ⚠️ not yet checked with a real controller |
+| Keyboard teleop | ✅ done |
+| Map of the floor (SLAM, gaps filled) | ✅ done; walls on the west side are up to 20 cm off |
+| One robot drives itself to a named place (Nav2 + our LQR) | ✅ 30 of 30 test drives arrived |
+| Several robots navigating at once | next |
+| Leader election, task allocation, mesh, infection-aware routes | not started (see `CLAUDE.md`) |
+
+Quick start, once [installed](#install) and [built](#build):
+
+```bash
+source ~/capstone_ws/install/setup.bash
+ros2 launch hospital_swarm_bringup sim.launch.py nav:=robot_1     # terminal 1
+ros2 run hospital_swarm_navigation goto robot_1 PHARMACY          # terminal 2
+```
 
 ## Floor layout (30 m × 20 m, origin at the centre, follows slide 13 of the deck)
 
@@ -45,7 +65,8 @@ sudo apt install ros-jazzy-ros-gz ros-jazzy-joy ros-jazzy-teleop-twist-keyboard 
   ros-jazzy-robot-state-publisher ros-jazzy-turtlebot3-description ros-jazzy-turtlebot3-msgs \
   ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-tf2-tools ros-jazzy-tf2-ros \
   ros-jazzy-ros2launch ros-jazzy-launch-ros ros-jazzy-ros2cli-common-extensions xterm \
-  ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server
+  ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server ros-jazzy-nav2-amcl ros-jazzy-nav2-planner \
+  ros-jazzy-nav2-navfn-planner ros-jazzy-nav2-lifecycle-manager
 ```
 
 `ros-jazzy-ros-gz` brings Gazebo Harmonic (gz-sim 8) through the `gz_*_vendor` packages.
@@ -58,7 +79,7 @@ cd ~/capstone_ws
 source /opt/ros/jazzy/setup.bash
 colcon build --symlink-install
 source install/setup.bash
-colcon test && colcon test-result --verbose     # 34 tests: unit + flake8 + pep257
+colcon test && colcon test-result --verbose     # 68 tests: unit + flake8 + pep257
 ```
 
 > **Rebuild after editing Python files.** The setuptools 84 in `~/.local` makes colcon *copy*
@@ -73,6 +94,7 @@ ros2 launch hospital_swarm_bringup sim.launch.py
 #   options: headless:=true  rviz:=false  world:=hospital_floor  gz_verbosity:=2
 #            robots_file:=/path/to/robots.yaml  gpu:=auto|nvidia|off
 #            slam:=robot_1  (map the floor with that robot, see below)
+#            nav:=robot_1   (that robot drives itself to named places, see below)
 
 # terminal 2: Xbox controller
 ros2 launch hospital_swarm_bringup teleop.launch.py
@@ -121,16 +143,18 @@ For a good map:
   `robots.yaml`, keep only the mapping robot, and add `robots_file:=/path/to/copy.yaml`.
 
 `maps/hospital_floor.yaml` (with its `.pgm`, and a `.png` to look at) was made this way, with
-`robot_1` alone on the floor and a script driving it 256 m through every room:
+`robot_1` alone on the floor and a script driving it about 290 m through every room. Floor that the
+3.5 m LiDAR could not see was then filled in (see below):
 
 ![SLAM map of the hospital floor](src/hospital_swarm_bringup/maps/hospital_floor.png)
 
-This is the better of two such drives, checked against the world file:
+Checked against the simulation: the robot's position error during the drive was 9 cm on average and
+20 cm at most. Walls are within 4 cells (20 cm) of their real place. The west side (pharmacy, nurse
+station) is the least accurate.
 
-| Drive | Position error, average / max | Wall cells within 15 cm of a real wall |
-|---|---|---|
-| This map | 5 / 10 cm | 99.9 % |
-| Second drive, slightly different route | 9 / 22 cm | 93 % |
+`tools/fill_map_gaps.py` did the filling. It compares each unknown region with the collision shapes
+in the world file and frees only open floor, never an occupied cell, furniture or the inside of a
+wall. It does not correct drift. This map used `--classes FILL RESCAN --transform -0.052 0.033 -0.29`.
 
 Gazebo's IMU has a perfect heading, a real one drifts. Replaying a drive with about 1° of drift per
 20 minutes and 0.5 % wheel error gave 11 cm on average, 15 cm in the worst of 12 replays.
@@ -147,6 +171,97 @@ How it fits in:
   stays wheel odometry.
 - `config/slam.yaml` holds the tuning. The stock slam_toolbox values are made for LiDARs that see
   20 m and don't work here; the comments say what was changed and why.
+
+## Driving to a named place
+
+```bash
+# terminal 1: simulation + navigation on robot_1
+ros2 launch hospital_swarm_bringup sim.launch.py nav:=robot_1
+
+# terminal 2: send it somewhere. Ctrl-C stops the robot
+ros2 run hospital_swarm_navigation goto robot_1 ISOLATION 1
+ros2 run hospital_swarm_navigation goto --list
+```
+
+For a shorter command, add this alias to `~/.bashrc`. Then `goto robot_1 ISOLATION 1` is enough:
+
+```bash
+alias goto='source ~/capstone_ws/install/setup.bash && ros2 run hospital_swarm_navigation goto'
+```
+
+Wait for `Managed nodes are active` in terminal 1 before the first goal. A new goal replaces the
+current one. The names are the signs in the Gazebo world: `MAIN CORRIDOR`, `PHARMACY`, `WARD A`, `ANTEROOM`,
+`ISOLATION 1`, `ISOLATION 2`, `NURSE STATION`, `LAB`, `LIFT` and `CHARGING BAY`. The exact spot in each
+room is in `src/hospital_swarm_navigation/config/places.yaml`.
+
+| Job | Done by |
+|---|---|
+| Where am I? | Nav2 `amcl`: LiDAR against `maps/hospital_floor`, on top of `imu_odometry` |
+| Which way? | Nav2 `planner_server` (NavFn), with what the LiDAR sees added to the map |
+| Follow the path | our LQR controller, `hospital_swarm_navigation/lqr.py` |
+| Stop for obstacles | our `navigator` node |
+
+**The planned path** is the cheapest route on a 5 cm grid (Dijkstra). Cells near walls, furniture and
+anything the LiDAR sees cost more, so the path keeps its distance and goes through the middle of
+doorways. Our code then smooths it. It is planned again only when something blocks the next 2 m or the
+robot is more than 35 cm off the path.
+
+**The LQR** steers on two errors, the distance from the path and the heading error, and adds the turn
+rate that the path's own bend needs. Its gains are recomputed for the current speed. The weights
+`q_lateral`, `q_heading` and `r_turn` are in `config/navigator.yaml`. The forward speed is not part of
+the LQR: it is up to 0.22 m/s and drops in bends, near obstacles and before the goal. If the robot
+faces the wrong way it turns on the spot first.
+
+**Safety**: the robot slows down and stops for anything the LiDAR sees on its path, and plans a way
+round it. It gives up after standing still for 30 s. Driving the robot by hand ends its goal. The
+joystick's emergency stop ends it too and blocks new goals until it is released. The LiDAR sees only
+one height (18 cm), so the robot does not notice things that are lower or higher.
+
+### Test results
+
+Measured on 2026-12-28: `robot_1` visited every place three times (30 drives), with robots 2 and 3
+parked.
+
+| | Result |
+|---|---|
+| Places reached | 30 of 30 |
+| True distance from the goal (Gazebo) | 2-14 cm, but 16-22 cm in `PHARMACY` and `NURSE STATION` |
+| Distance from the planned path, true position | 6.8 cm on average, 22 cm at most |
+| Distance from the planned path, robot's own estimate | 1.0 cm on average, 6.3 cm at most |
+| Smallest distance from the robot's centre to an object | 0.52 m |
+
+The LQR follows the path closely. What is left is mostly localisation error, largest in the west,
+where the map is least accurate.
+
+| Safety test | Result |
+|---|---|
+| Box put on the path | planned a new path and arrived |
+| No way out | gave up after 30 s |
+| Goal cancelled / joystick e-stop | stopped in 0.16 s / 0.24 s; no new goals until the e-stop is released |
+| Driven by hand during a goal | the goal ended and the joystick had control |
+
+![Planned and actual paths of all drives](test_results/graphs/all_tours_xy.png)
+
+![Distance from the planned path over time](test_results/graphs/all_tours_distance_vs_time.png)
+
+The graphs show these 30 drives and one manual drive. The path figures cover the 27 with a planned
+path. For drives 1-23 the plan was recomputed afterwards, because the recorder was not running yet;
+in four of them it did not match the path taken, so those show only the actual path. Graphs, data and
+logs are in `test_results/`.
+
+### Recording your own drives
+
+```bash
+# with the simulation running and the workspace sourced; Ctrl-C to stop
+python3 src/hospital_swarm_navigation/tools/record_paths.py robot_1
+# draws the last drive and an overview into the same folder
+python3 src/hospital_swarm_navigation/tools/plot_paths.py test_results/data/<date>_<time>
+```
+
+### Limits
+
+Start the simulation with the robot on its dock: that is where localisation assumes it is. Only one
+robot navigates at a time for now, and robots don't coordinate.
 
 ## Interfaces
 
@@ -166,6 +281,10 @@ Shared: `/clock` (bridged once), `/tf` and `/tf_static` (every frame prefixed `r
 `map → robot_N/odom` at the spawn pose), `/teleop/active_robot` (`std_msgs/String`, latched),
 `/hospital/floor_plan` (`visualization_msgs/MarkerArray`, latched, for RViz). The `/swarm/*`
 names are reserved for Phase 2.
+
+With `nav:=robot_N`: `/map`, `/robot_N/navigate_to_pose` (`nav2_msgs/NavigateToPose` action),
+`/robot_N/nav_path` (`nav_msgs/Path`, latched) and the topics of amcl and the planner.
+`/teleop/estop` (`std_msgs/Bool`, latched) comes from the joystick node.
 
 With `slam:=robot_N`: `/map` (`nav_msgs/OccupancyGrid`, latched), `/map_metadata`,
 `/robot_N/pose` (`geometry_msgs/PoseWithCovarianceStamped`) and the `/robot_N/slam_toolbox/*`
@@ -257,10 +376,16 @@ Controller setup:
 | Map stays grey in the middle of a large room | Expected: no wall within the LiDAR's 3.5 m, so nothing comes back to measure |
 | Joystick does nothing | Check that LB is held, `ros2 topic echo /joy` shows data, you're in the `input` group, and the e-stop is released (log says `EMERGENCY STOP`) |
 | `[ERROR] [gazebo-1]: process has died [... exit code -2 ...]` after Ctrl-C | Normal: Gazebo's `gz sim` wrapper exits through the signal. Every other process stops cleanly. Closing the Gazebo window stops the whole sim without that line |
-| Nothing happens after Ctrl-C of a background launch | Stray `gz sim` processes: `pkill -f hospital_floor.sdf` |
+| Gazebo stays open after Ctrl-C | Happens often. `pkill -9 -f hospital_floor.sdf` |
+| `goto`: `robot_1 has no navigator` | Start the simulation with `nav:=robot_1`, and check the name: `robot_1`, not `robot1` |
+| `goto`: the robot is stuck | No free path for 30 s. Look at the LiDAR points and the green path in RViz, clear the way and send the goal again |
+| The scan does not line up with the map while navigating | The robot was not on its dock at the start, or it was moved. Restart the simulation |
+| `nav:=...` fails with `package 'nav2_...' not found` | Install the `ros-jazzy-nav2-*` packages listed under [Install](#install) |
 | Two ROS installs (`~/ros2_jazzy` source build + `/opt/ros/jazzy`) | Works as long as `/opt/ros/jazzy` is sourced last. For a clean setup, source only `/opt/ros/jazzy` and this workspace |
 
 ## Phase 1 acceptance (measured on this laptop: RTX 5060 Laptop, 16 cores, 2026-12-21)
+
+These are the first measurements, from before SLAM and navigation were added.
 
 | Check | Result |
 |---|---|
@@ -279,8 +404,12 @@ Controller setup:
 ## Packages
 
 - `hospital_swarm_gazebo`: world, props, sign textures, robot SDF template, world generator.
-- `hospital_swarm_bringup`: `sim` / `spawn_robot` / `teleop` launch files, `robots.yaml`,
-  `xbox.yaml`, RViz base config, `role_publisher`, `floor_plan_publisher`, plus the launch-time
-  generators (`fleet.py`, `robot_model.py`, `rviz_config.py`).
+- `hospital_swarm_bringup`: `sim`, `spawn_robot`, `teleop`, `slam` and `navigation` launch files,
+  `robots.yaml`, `xbox.yaml`, `slam.yaml`, the map, RViz base config, `role_publisher`,
+  `floor_plan_publisher`, `imu_odometry`, the launch-time generators (`fleet.py`, `robot_model.py`,
+  `rviz_config.py`, `navigation.py`) and `tools/fill_map_gaps.py`.
+- `hospital_swarm_navigation`: `navigator` (goal → path → LQR → `cmd_vel`), the `goto` command,
+  `places.yaml`, `navigator.yaml` (LQR and safety), `nav2.yaml`, and the tools to record and plot
+  paths. The LQR is ROS-free in `lqr.py` (unit-tested).
 - `swarm_teleop`: `swarm_teleop_node`, with the ROS-free state machine in `teleop_core.py`
   (unit-tested).

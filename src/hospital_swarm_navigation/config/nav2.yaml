@@ -1,0 +1,92 @@
+# Nav2 localisation and route planning for one robot. @NS@ = robot name, @X@ @Y@ @YAW@ = spawn pose
+# and @MAP@ = map file; filled in by hospital_swarm_bringup/navigation.py.
+/**/map_server:
+  ros__parameters:
+    use_sim_time: true
+    yaml_filename: "@MAP@"
+    topic_name: /map
+    frame_id: map
+
+/**/amcl:
+  ros__parameters:
+    use_sim_time: true
+    global_frame_id: map
+    odom_frame_id: @NS@/odom_imu       # wheel distance + IMU heading, see imu_odometry.py
+    base_frame_id: @NS@/base_footprint
+    scan_topic: /@NS@/scan
+    map_topic: /map
+    set_initial_pose: true
+    initial_pose: {x: @X@, y: @Y@, z: 0.0, yaw: @YAW@}
+    robot_model_type: nav2_amcl::DifferentialMotionModel
+    # The odometry is good and the LiDAR sees little: trust the odometry more than stock (0.2).
+    alpha1: 0.05
+    alpha2: 0.05
+    alpha3: 0.1
+    alpha4: 0.05
+    alpha5: 0.05
+    laser_model_type: likelihood_field
+    laser_min_range: 0.12
+    laser_max_range: 3.5
+    laser_likelihood_max_dist: 0.5
+    max_beams: 120
+    sigma_hit: 0.1                     # [m] map error + LiDAR noise
+    z_hit: 0.7
+    z_rand: 0.3
+    z_max: 0.05
+    z_short: 0.05
+    min_particles: 500
+    max_particles: 2000
+    update_min_d: 0.1
+    update_min_a: 0.1
+    resample_interval: 1
+    transform_tolerance: 0.3
+    tf_broadcast: true
+
+/**/planner_server:
+  ros__parameters:
+    use_sim_time: true
+    expected_planner_frequency: 1.0
+    planner_plugins: [GridBased]
+    GridBased:
+      plugin: nav2_navfn_planner::NavfnPlanner
+      tolerance: 0.1
+      use_astar: false
+      allow_unknown: false             # grey cells in the map are furniture and wall insides
+
+/**/global_costmap/global_costmap:
+  ros__parameters:
+    use_sim_time: true
+    global_frame: map
+    robot_base_frame: @NS@/base_footprint
+    update_frequency: 4.0
+    publish_frequency: 1.0
+    transform_tolerance: 0.5
+    robot_radius: 0.22
+    track_unknown_space: true
+    plugins: [static_layer, obstacle_layer, inflation_layer]
+    static_layer:
+      plugin: nav2_costmap_2d::StaticLayer
+      map_topic: /map
+      map_subscribe_transient_local: true
+    obstacle_layer:
+      plugin: nav2_costmap_2d::ObstacleLayer
+      observation_sources: scan
+      scan:
+        topic: /@NS@/scan
+        data_type: LaserScan
+        marking: true
+        clearing: true
+        inf_is_valid: true             # a beam that hits nothing clears old obstacles
+        obstacle_max_range: 3.0
+        raytrace_max_range: 3.5
+        max_obstacle_height: 2.0
+    inflation_layer:
+      plugin: nav2_costmap_2d::InflationLayer
+      inflation_radius: 0.7
+      cost_scaling_factor: 4.0
+
+/**/lifecycle_manager:
+  ros__parameters:
+    use_sim_time: true
+    autostart: true
+    node_names: [map_server, amcl, planner_server]

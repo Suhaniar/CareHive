@@ -1,0 +1,375 @@
+[INFO] [launch]: All log files can be found below /home/anknmondal/.ros/log/2026-12-28-17-28-55-772428-LPGE077-27741
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [launch.user]: GPU: NVIDIA (it drives the display, so GLX already uses it; EGL pinned to it)
+[INFO] [gazebo-1]: process started with pid [27788]
+[INFO] [parameter_bridge-2]: process started with pid [27789]
+[INFO] [create-3]: process started with pid [27790]
+[INFO] [parameter_bridge-4]: process started with pid [27791]
+[INFO] [robot_state_publisher-5]: process started with pid [27793]
+[INFO] [role_publisher-6]: process started with pid [27794]
+[INFO] [create-7]: process started with pid [27795]
+[INFO] [parameter_bridge-8]: process started with pid [27796]
+[INFO] [robot_state_publisher-9]: process started with pid [27803]
+[INFO] [role_publisher-10]: process started with pid [27804]
+[INFO] [static_transform_publisher-11]: process started with pid [27805]
+[INFO] [create-12]: process started with pid [27806]
+[INFO] [parameter_bridge-13]: process started with pid [27807]
+[INFO] [robot_state_publisher-14]: process started with pid [27808]
+[INFO] [role_publisher-15]: process started with pid [27809]
+[INFO] [static_transform_publisher-16]: process started with pid [27810]
+[INFO] [imu_odometry-17]: process started with pid [27815]
+[INFO] [map_server-18]: process started with pid [27817]
+[INFO] [amcl-19]: process started with pid [27835]
+[INFO] [planner_server-20]: process started with pid [27841]
+[INFO] [lifecycle_manager-21]: process started with pid [27851]
+[INFO] [navigator-22]: process started with pid [27861]
+[INFO] [floor_plan_publisher-23]: process started with pid [27873]
+[INFO] [rviz2-24]: process started with pid [27890]
+[static_transform_publisher-11] [INFO] [1798459136.239939658] [robot_2.map_to_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-11] translation: ('10.500000', '-8.600000', '0.000000')
+[static_transform_publisher-11] rotation: ('0.000000', '0.000000', '0.707108', '0.707105')
+[static_transform_publisher-11] from 'map' to 'robot_2/odom'
+[robot_state_publisher-9] [INFO] [1798459136.247270038] [robot_2.robot_state_publisher]: Robot initialized
+[robot_state_publisher-5] [INFO] [1798459136.252340452] [robot_1.robot_state_publisher]: Robot initialized
+[robot_state_publisher-14] [INFO] [1798459136.255591780] [robot_3.robot_state_publisher]: Robot initialized
+[static_transform_publisher-16] [INFO] [1798459136.257637643] [robot_3.map_to_odom]: Spinning until stopped - publishing transform
+[static_transform_publisher-16] translation: ('12.500000', '-8.600000', '0.000000')
+[static_transform_publisher-16] rotation: ('0.000000', '0.000000', '0.707108', '0.707105')
+[static_transform_publisher-16] from 'map' to 'robot_3/odom'
+[map_server-18] [INFO] [1798459136.266110619] [robot_1.map_server]: 
+[map_server-18] 	map_server lifecycle node launched. 
+[map_server-18] 	Waiting on external lifecycle transitions to activate
+[map_server-18] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-18] [INFO] [1798459136.266212099] [robot_1.map_server]: Creating
+[amcl-19] [INFO] [1798459136.279923561] [robot_1.amcl]: 
+[amcl-19] 	amcl lifecycle node launched. 
+[amcl-19] 	Waiting on external lifecycle transitions to activate
+[amcl-19] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-19] [INFO] [1798459136.282831552] [robot_1.amcl]: Creating
+[lifecycle_manager-21] [INFO] [1798459136.287358720] [robot_1.lifecycle_manager]: Creating
+[lifecycle_manager-21] [INFO] [1798459136.290374770] [robot_1.lifecycle_manager]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-20] [INFO] [1798459136.306625397] [robot_1.planner_server]: 
+[planner_server-20] 	planner_server lifecycle node launched. 
+[planner_server-20] 	Waiting on external lifecycle transitions to activate
+[planner_server-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-20] [INFO] [1798459136.310314319] [robot_1.planner_server]: Creating
+[planner_server-20] [INFO] [1798459136.319722251] [robot_1.global_costmap.global_costmap]: 
+[planner_server-20] 	global_costmap lifecycle node launched. 
+[planner_server-20] 	Waiting on external lifecycle transitions to activate
+[planner_server-20] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-20] [INFO] [1798459136.322950811] [robot_1.global_costmap.global_costmap]: Creating Costmap
+[role_publisher-10] [INFO] [1798459136.556317011] [robot_2.role_publisher]: role: slave
+[role_publisher-15] [INFO] [1798459136.580045952] [robot_3.role_publisher]: role: slave
+[lifecycle_manager-21] [INFO] [1798459136.637347227] [robot_1.lifecycle_manager]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-21] [INFO] [1798459136.637387786] [robot_1.lifecycle_manager]: [34m[1mConfiguring map_server[0m[0m
+[map_server-18] [INFO] [1798459136.637820466] [robot_1.map_server]: Configuring
+[map_server-18] [INFO] [1798459136.637892608] [map_io]: Loading yaml file: /home/anknmondal/capstone_ws/install/hospital_swarm_bringup/share/hospital_swarm_bringup/maps/hospital_floor.yaml
+[map_server-18] [INFO] [1798459136.638138317] [map_io]: resolution: 0.05
+[map_server-18] [INFO] [1798459136.638147143] [map_io]: origin[0]: -14.907
+[map_server-18] [INFO] [1798459136.638149991] [map_io]: origin[1]: -10.083
+[map_server-18] [INFO] [1798459136.638153698] [map_io]: origin[2]: 0
+[map_server-18] [INFO] [1798459136.638156042] [map_io]: free_thresh: 0.196
+[map_server-18] [INFO] [1798459136.638158151] [map_io]: occupied_thresh: 0.65
+[map_server-18] [INFO] [1798459136.638161840] [map_io]: mode: trinary
+[map_server-18] [INFO] [1798459136.638164464] [map_io]: negate: 0
+[map_server-18] [INFO] [1798459136.638301164] [map_io]: Loading image_file: /home/anknmondal/capstone_ws/install/hospital_swarm_bringup/share/hospital_swarm_bringup/maps/hospital_floor.pgm
+[map_server-18] [INFO] [1798459136.641763817] [map_io]: Read map /home/anknmondal/capstone_ws/install/hospital_swarm_bringup/share/hospital_swarm_bringup/maps/hospital_floor.pgm: 597 X 401 map @ 0.05 m/cell
+[lifecycle_manager-21] [INFO] [1798459136.650792718] [robot_1.lifecycle_manager]: [34m[1mConfiguring amcl[0m[0m
+[amcl-19] [INFO] [1798459136.651087917] [robot_1.amcl]: Configuring
+[amcl-19] [INFO] [1798459136.651202734] [robot_1.amcl]: initTransforms
+[amcl-19] [INFO] [1798459136.660086427] [robot_1.amcl]: initPubSub
+[role_publisher-6] [INFO] [1798459136.660437912] [robot_1.role_publisher]: role: master
+[amcl-19] [INFO] [1798459136.669509683] [robot_1.amcl]: Subscribed to map topic.
+[lifecycle_manager-21] [INFO] [1798459136.674310810] [robot_1.lifecycle_manager]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-20] [INFO] [1798459136.674569921] [robot_1.planner_server]: Configuring
+[planner_server-20] [INFO] [1798459136.674599530] [robot_1.global_costmap.global_costmap]: Configuring
+[planner_server-20] [INFO] [1798459136.681114516] [robot_1.global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-20] [INFO] [1798459136.685116546] [robot_1.global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-20] [INFO] [1798459136.687423364] [robot_1.global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-20] [INFO] [1798459136.687450605] [robot_1.global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-20] [INFO] [1798459136.687789507] [robot_1.global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-20] [INFO] [1798459136.690929163] [robot_1.global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-20] [INFO] [1798459136.690957292] [robot_1.global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-20] [INFO] [1798459136.691453888] [robot_1.global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-20] [INFO] [1798459136.709698505] [robot_1.planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-20] [INFO] [1798459136.709745272] [robot_1.planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-20] [INFO] [1798459136.709996325] [robot_1.planner_server]: Planner Server has GridBased  planners available.
+[floor_plan_publisher-23] [INFO] [1798459136.717471718] [floor_plan_publisher]: floor plan: 44 markers from /home/anknmondal/capstone_ws/install/hospital_swarm_gazebo/share/hospital_swarm_gazebo/worlds/hospital_floor_layout.yaml
+[lifecycle_manager-21] [INFO] [1798459136.724381818] [robot_1.lifecycle_manager]: [34m[1mActivating map_server[0m[0m
+[map_server-18] [INFO] [1798459136.724551219] [robot_1.map_server]: Activating
+[map_server-18] [INFO] [1798459136.724978618] [robot_1.map_server]: Creating bond (map_server) to lifecycle manager.
+[planner_server-20] [INFO] [1798459136.725386913] [robot_1.global_costmap.global_costmap]: StaticLayer: Resizing costmap to 597 X 401 at 0.050000 m/pix
+[amcl-19] [INFO] [1798459136.725420289] [robot_1.amcl]: Received a 597 X 401 map @ 0.050 m/pix
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[rviz2-24] [INFO] [1798459136.820301419] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-24] [INFO] [1798459136.820425317] [rviz2]: OpenGl version: 4.6 (GLSL 4.6)
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[lifecycle_manager-21] [INFO] [1798459136.830480285] [robot_1.lifecycle_manager]: Server map_server connected with bond.
+[lifecycle_manager-21] [INFO] [1798459136.830556805] [robot_1.lifecycle_manager]: [34m[1mActivating amcl[0m[0m
+[amcl-19] [INFO] [1798459136.830940827] [robot_1.amcl]: Activating
+[amcl-19] [INFO] [1798459136.830998193] [robot_1.amcl]: initialPoseReceived
+[amcl-19] [INFO] [1798459136.831092668] [robot_1.amcl]: Setting pose (0.000000): 8.500 -8.600 1.571
+[amcl-19] [INFO] [1798459136.831445558] [robot_1.amcl]: Creating bond (amcl) to lifecycle manager.
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[navigator-22] [INFO] [1798459136.862574195] [robot_1.navigator]: ready for goals
+[rviz2-24] [INFO] [1798459136.866670280] [rviz2]: Stereo is NOT SUPPORTED
+[create-7] [INFO] [1798459136.881351139] [robot_2.spawner]: Entity creation successful.
+[lifecycle_manager-21] [INFO] [1798459136.936593595] [robot_1.lifecycle_manager]: Server amcl connected with bond.
+[lifecycle_manager-21] [INFO] [1798459136.936661926] [robot_1.lifecycle_manager]: [34m[1mActivating planner_server[0m[0m
+[planner_server-20] [INFO] [1798459136.936969576] [robot_1.planner_server]: Activating
+[planner_server-20] [INFO] [1798459136.937013380] [robot_1.global_costmap.global_costmap]: Activating
+[planner_server-20] [INFO] [1798459136.937021336] [robot_1.global_costmap.global_costmap]: Checking transform
+[planner_server-20] [INFO] [1798459136.937073821] [robot_1.global_costmap.global_costmap]: Timed out waiting for transform from robot_1/base_footprint to map to become available, tf error: Could not find a connection between 'map' and 'robot_1/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
+[create-3] [INFO] [1798459136.981683757] [robot_1.spawner]: Entity creation successful.
+[INFO] [create-7]: process has finished cleanly [pid 27795]
+[create-12] [INFO] [1798459137.081691865] [robot_3.spawner]: Entity creation successful.
+[INFO] [create-3]: process has finished cleanly [pid 27790]
+[INFO] [create-12]: process has finished cleanly [pid 27806]
+[parameter_bridge-2] [INFO] [1798459137.239572351] [clock_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1798459137.244070845] [robot_1.gz_bridge]: Creating ROS->GZ Bridge: [/robot_1/cmd_vel (geometry_msgs/msg/TwistStamped) -> /robot_1/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1798459137.244142745] [robot_2.gz_bridge]: Creating ROS->GZ Bridge: [/robot_2/cmd_vel (geometry_msgs/msg/TwistStamped) -> /robot_2/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1798459137.246106960] [robot_1.gz_bridge]: Creating GZ->ROS Bridge: [/robot_1/odom (gz.msgs.Odometry) -> /robot_1/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1798459137.246363276] [robot_2.gz_bridge]: Creating GZ->ROS Bridge: [/robot_2/odom (gz.msgs.Odometry) -> /robot_2/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1798459137.247264298] [robot_1.gz_bridge]: Creating GZ->ROS Bridge: [/robot_1/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1798459137.248323425] [robot_2.gz_bridge]: Creating GZ->ROS Bridge: [/robot_2/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1798459137.250248320] [robot_2.gz_bridge]: Creating GZ->ROS Bridge: [/robot_2/scan (gz.msgs.LaserScan) -> /robot_2/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1798459137.250451717] [robot_1.gz_bridge]: Creating GZ->ROS Bridge: [/robot_1/scan (gz.msgs.LaserScan) -> /robot_1/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1798459137.251557384] [robot_1.gz_bridge]: Creating GZ->ROS Bridge: [/robot_1/imu (gz.msgs.IMU) -> /robot_1/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1798459137.252012375] [robot_1.gz_bridge]: Creating GZ->ROS Bridge: [/robot_1/joint_states (gz.msgs.Model) -> /robot_1/joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1798459137.252294618] [robot_2.gz_bridge]: Creating GZ->ROS Bridge: [/robot_2/imu (gz.msgs.IMU) -> /robot_2/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-8] [INFO] [1798459137.253080043] [robot_2.gz_bridge]: Creating GZ->ROS Bridge: [/robot_2/joint_states (gz.msgs.Model) -> /robot_2/joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-13] [INFO] [1798459137.303615086] [robot_3.gz_bridge]: Creating ROS->GZ Bridge: [/robot_3/cmd_vel (geometry_msgs/msg/TwistStamped) -> /robot_3/cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-13] [INFO] [1798459137.385838586] [robot_3.gz_bridge]: Creating GZ->ROS Bridge: [/robot_3/odom (gz.msgs.Odometry) -> /robot_3/odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-13] [INFO] [1798459137.388433193] [robot_3.gz_bridge]: Creating GZ->ROS Bridge: [/robot_3/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-13] [INFO] [1798459137.391103845] [robot_3.gz_bridge]: Creating GZ->ROS Bridge: [/robot_3/scan (gz.msgs.LaserScan) -> /robot_3/scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-13] [INFO] [1798459137.393167747] [robot_3.gz_bridge]: Creating GZ->ROS Bridge: [/robot_3/imu (gz.msgs.IMU) -> /robot_3/imu (sensor_msgs/msg/Imu)] (Lazy 0)
+[parameter_bridge-13] [INFO] [1798459137.394326056] [robot_3.gz_bridge]: Creating GZ->ROS Bridge: [/robot_3/joint_states (gz.msgs.Model) -> /robot_3/joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[rviz2-24] [INFO] [1798459137.407916267] [rviz2]: Trying to create a map of size 597 x 401 using 1 swatches
+[planner_server-20] [INFO] [1798459137.437217176] [robot_1.global_costmap.global_costmap]: Timed out waiting for transform from robot_1/base_footprint to map to become available, tf error: Could not find a connection between 'map' and 'robot_1/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/ComponentInspector.qml:251:3: QML Dialog: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:413:17: QML ToolButton: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file:///usr/lib/x86_64-linux-gnu/qt5/qml/QtQuick/Dialogs/DefaultFileDialog.qml:309:21: QML Button: Binding loop detected for property "implicitHeight"[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/WorldStats/WorldStats.qml:53:3: QML RowLayout: Binding loop detected for property "x"[0m[1;33m[0m
+[planner_server-20] [INFO] [1798459137.937162375] [robot_1.global_costmap.global_costmap]: Timed out waiting for transform from robot_1/base_footprint to map to become available, tf error: Could not find a connection between 'map' and 'robot_1/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_2"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:/tmp/hospital_swarm_robot_2_771upz3u/model.sdf:L76]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_2"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/tmp/hospital_swarm_robot_2_771upz3u/model.sdf:L166]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_1"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:/tmp/hospital_swarm_robot_1_abpxl7s6/model.sdf:L76]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_1"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/tmp/hospital_swarm_robot_1_abpxl7s6/model.sdf:L166]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_3"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:/tmp/hospital_swarm_robot_3_hr4fjdc4/model.sdf:L76]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_3"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:/tmp/hospital_swarm_robot_3_hr4fjdc4/model.sdf:L166]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[planner_server-20] [INFO] [1798459138.437167091] [robot_1.global_costmap.global_costmap]: Timed out waiting for transform from robot_1/base_footprint to map to become available, tf error: Could not find a connection between 'map' and 'robot_1/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_1"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L107]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_1"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L178]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_2"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L107]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_2"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L178]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_3"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L107]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_3"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L178]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[planner_server-20] [INFO] [1798459138.937175064] [robot_1.global_costmap.global_costmap]: Timed out waiting for transform from robot_1/base_footprint to map to become available, tf error: Could not find a connection between 'map' and 'robot_1/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
+[planner_server-20] [INFO] [1798459139.437120309] [robot_1.global_costmap.global_costmap]: Timed out waiting for transform from robot_1/base_footprint to map to become available, tf error: Could not find a connection between 'map' and 'robot_1/base_footprint' because they are not part of the same tree.Tf has two or more unconnected trees.
+[amcl-19] [INFO] [1798459139.442672687] [robot_1.amcl]: createLaserObject
+[planner_server-20] [INFO] [1798459139.937344730] [robot_1.global_costmap.global_costmap]: start
+[planner_server-20] [INFO] [1798459140.239698879] [robot_1.planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-20] [INFO] [1798459140.242007916] [robot_1.planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-21] [INFO] [1798459140.352848354] [robot_1.lifecycle_manager]: Server planner_server connected with bond.
+[lifecycle_manager-21] [INFO] [1798459140.352903090] [robot_1.lifecycle_manager]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-21] [INFO] [1798459140.352915229] [robot_1.lifecycle_manager]: [34m[1mCreating bond timer...[0m[0m
+[rviz2-24] [INFO] [1798459149.269225261] [rviz2]: Message Filter dropping message: frame 'robot_3/base_scan' at time 0.004 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-24] [INFO] [1798459149.488518569] [rviz2]: Message Filter dropping message: frame 'robot_1/odom' at time 0.220 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[navigator-22] [INFO] [1798459174.050502189] [robot_1.navigator]: new goal (8.50, 3.20)
+[parameter_bridge-4] [INFO] [1798459174.074615010] [robot_1.gz_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[navigator-22] [INFO] [1798459174.108544805] [robot_1.navigator]: path of 12.2 m
+[navigator-22] [INFO] [1798459231.858480269] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459235.205563342] [robot_1.navigator]: new goal (6.40, 6.40)
+[navigator-22] [INFO] [1798459235.240865571] [robot_1.navigator]: path of 5.0 m
+[navigator-22] [INFO] [1798459259.656715761] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459329.900435491] [robot_1.navigator]: new goal (12.20, 6.40)
+[navigator-22] [INFO] [1798459329.955060291] [robot_1.navigator]: path of 10.7 m
+[navigator-22] [INFO] [1798459383.471931112] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459383.474339755] [robot_1.navigator]: new goal (4.50, -8.40)
+[navigator-22] [INFO] [1798459383.560181570] [robot_1.navigator]: path of 18.5 m
+[navigator-22] [INFO] [1798459473.119791431] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459473.122076403] [robot_1.navigator]: new goal (-1.80, 5.20)
+[navigator-22] [INFO] [1798459473.195762164] [robot_1.navigator]: path of 21.9 m
+[navigator-22] [INFO] [1798459578.640371024] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459578.644946134] [robot_1.navigator]: new goal (-10.00, 4.60)
+[navigator-22] [INFO] [1798459578.718119794] [robot_1.navigator]: path of 13.6 m
+[navigator-22] [INFO] [1798459645.099284497] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459645.106196154] [robot_1.navigator]: new goal (-10.00, -3.20)
+[navigator-22] [INFO] [1798459645.158546325] [robot_1.navigator]: path of 7.8 m
+[navigator-22] [INFO] [1798459685.555126378] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459685.561206079] [robot_1.navigator]: new goal (-1.50, -3.40)
+[navigator-22] [INFO] [1798459685.620196266] [robot_1.navigator]: path of 12.9 m
+[navigator-22] [INFO] [1798459748.366138901] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459748.370723570] [robot_1.navigator]: new goal (0.00, 0.00)
+[navigator-22] [INFO] [1798459748.434019414] [robot_1.navigator]: path of 3.8 m
+[navigator-22] [INFO] [1798459771.271863698] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459771.275307624] [robot_1.navigator]: new goal (8.50, -6.80)
+[navigator-22] [INFO] [1798459771.362903370] [robot_1.navigator]: path of 15.7 m
+[navigator-22] [INFO] [1798459844.787600835] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459844.790533962] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798459844.852212229] [robot_1.navigator]: path of 10.5 m
+[navigator-22] [INFO] [1798459897.941394177] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459897.944274791] [robot_1.navigator]: new goal (6.40, 6.40)
+[navigator-22] [INFO] [1798459898.003072636] [robot_1.navigator]: path of 4.9 m
+[navigator-22] [INFO] [1798459922.391610930] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459929.595842705] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798459929.604245166] [robot_1.navigator]: path of 4.8 m
+[navigator-22] [WARN] [1798459933.197997591] [robot_1.navigator]: goal ended: cancelled
+[navigator-22] [INFO] [1798459933.328077255] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798459933.353036550] [robot_1.navigator]: path of 4.8 m
+[navigator-22] [WARN] [1798459933.666466346] [robot_1.navigator]: goal ended: someone is driving the robot by hand
+[navigator-22] [INFO] [1798459935.692543750] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798459935.703864284] [robot_1.navigator]: path of 4.7 m
+[navigator-22] [WARN] [1798459936.008973322] [robot_1.navigator]: goal ended: emergency stop
+[navigator-22] [WARN] [1798459936.128001801] [robot_1.navigator]: goal refused: the emergency stop is on
+[navigator-22] [INFO] [1798459936.630326977] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [WARN] [1798459936.646429511] [robot_1.navigator]: goal ended: cancelled
+[navigator-22] [INFO] [1798459956.777868647] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798459956.823066683] [robot_1.navigator]: path of 4.7 m
+[navigator-22] [INFO] [1798459982.368165165] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798459983.565603464] [robot_1.navigator]: new goal (0.00, 0.00)
+[navigator-22] [INFO] [1798459983.586546210] [robot_1.navigator]: path of 11.7 m
+[navigator-22] [WARN] [1798460013.746112438] [robot_1.navigator]: goal ended: the robot is stuck: no free path, or no position
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_3"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L107]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_3"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L178]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_2"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L107]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_2"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L178]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_1"]/link[@name="imu_link"]/sensor[@name="tb3_imu"]/gz_frame_id:<data-string>:L107]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="robot_1"]/link[@name="base_scan"]/sensor[@name="hls_lfcd_lds"]/gz_frame_id:<data-string>:L178]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[navigator-22] [INFO] [1798460115.754625418] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798460115.779544323] [robot_1.navigator]: path of 0.1 m
+[navigator-22] [INFO] [1798460120.478076831] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460122.001907803] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798460122.032290124] [robot_1.navigator]: path of 0.0 m
+[navigator-22] [INFO] [1798460122.130645140] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460122.643120024] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798460122.682835826] [robot_1.navigator]: path of 0.0 m
+[navigator-22] [INFO] [1798460122.781488652] [robot_1.navigator]: goal reached
+[parameter_bridge-8] [INFO] [1798460144.880255096] [robot_2.gz_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[parameter_bridge-13] [INFO] [1798460144.880372142] [robot_3.gz_bridge]: Passing message from ROS geometry_msgs/msg/TwistStamped to Gazebo gz.msgs.Twist (showing msg only once per type)
+[navigator-22] [INFO] [1798460154.723557361] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798460154.740821122] [robot_1.navigator]: path of 0.1 m
+[navigator-22] [INFO] [1798460160.436001174] [robot_1.navigator]: goal reached
+[planner_server-20] [INFO] [1798460163.312300539] [robot_1.global_costmap.global_costmap]: Message Filter dropping message: frame 'robot_1/base_scan' at time 1022.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[amcl-19] [INFO] [1798460163.374474771] [robot_1.amcl]: Message Filter dropping message: frame 'robot_1/base_scan' at time 1023.000 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[navigator-22] [INFO] [1798460163.639552866] [robot_1.navigator]: new goal (0.00, 0.00)
+[navigator-22] [INFO] [1798460163.675767053] [robot_1.navigator]: path of 11.7 m
+[navigator-22] [INFO] [1798460192.500109909] [robot_1.navigator]: path of 6.1 m
+[navigator-22] [INFO] [1798460224.390705416] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460235.748858353] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798460235.767411855] [robot_1.navigator]: path of 11.8 m
+[navigator-22] [WARN] [1798460241.334456496] [robot_1.navigator]: goal ended: emergency stop
+[navigator-22] [WARN] [1798460241.572800678] [robot_1.navigator]: goal refused: the emergency stop is on
+[navigator-22] [INFO] [1798460242.214696100] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798460242.273108497] [robot_1.navigator]: path of 10.5 m
+[navigator-22] [WARN] [1798460242.590034661] [robot_1.navigator]: goal ended: someone is driving the robot by hand
+[navigator-22] [INFO] [1798460256.940489563] [robot_1.navigator]: new goal (-10.00, 4.60)
+[navigator-22] [INFO] [1798460256.980504788] [robot_1.navigator]: path of 14.6 m
+[navigator-22] [INFO] [1798460329.032534817] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460329.035194501] [robot_1.navigator]: new goal (6.40, 6.40)
+[navigator-22] [INFO] [1798460329.123330326] [robot_1.navigator]: path of 29.6 m
+[navigator-22] [INFO] [1798460469.275328604] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460469.277815270] [robot_1.navigator]: new goal (-1.50, -3.40)
+[navigator-22] [INFO] [1798460469.365509411] [robot_1.navigator]: path of 19.6 m
+[navigator-22] [INFO] [1798460564.378149575] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460564.380563901] [robot_1.navigator]: new goal (12.20, 6.40)
+[navigator-22] [INFO] [1798460564.445922459] [robot_1.navigator]: path of 19.3 m
+[navigator-22] [INFO] [1798460657.021618445] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460657.023430043] [robot_1.navigator]: new goal (-10.00, -3.20)
+[navigator-22] [INFO] [1798460657.116106382] [robot_1.navigator]: path of 26.9 m
+[navigator-22] [INFO] [1798460785.926146505] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460785.928589729] [robot_1.navigator]: new goal (8.50, -6.80)
+[navigator-22] [INFO] [1798460786.057491285] [robot_1.navigator]: path of 26.3 m
+[navigator-22] [INFO] [1798460911.060200822] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798460911.063740076] [robot_1.navigator]: new goal (-1.80, 5.20)
+[navigator-22] [INFO] [1798460911.187439867] [robot_1.navigator]: path of 26.5 m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:343:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:351:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:359:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:367:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:375:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:383:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:399:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:407:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:415:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:423:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:431:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:439:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:455:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:463:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:471:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:479:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:487:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:495:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:511:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:519:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:527:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:535:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:543:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:551:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:567:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:575:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:583:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:591:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:599:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:607:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:623:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:631:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:639:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:647:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:655:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/ComponentInspector/Inertial.qml:663:13: Unable to assign [undefined] to QString[0m[1;33m[0m
+[navigator-22] [INFO] [1798461037.778245219] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461037.781509656] [robot_1.navigator]: new goal (4.50, -8.40)
+[navigator-22] [INFO] [1798461037.856607454] [robot_1.navigator]: path of 21.9 m
+[navigator-22] [INFO] [1798461141.617176436] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461141.620350071] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798461141.688848369] [robot_1.navigator]: path of 14.2 m
+[navigator-22] [INFO] [1798461211.351661700] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461211.354310824] [robot_1.navigator]: new goal (0.00, 0.00)
+[navigator-22] [INFO] [1798461211.424706803] [robot_1.navigator]: path of 11.7 m
+[navigator-22] [INFO] [1798461270.610605341] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461270.614960813] [robot_1.navigator]: new goal (-10.00, -3.20)
+[navigator-22] [INFO] [1798461270.669262225] [robot_1.navigator]: path of 10.8 m
+[navigator-22] [INFO] [1798461325.894337419] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461325.896969739] [robot_1.navigator]: new goal (-10.00, 4.60)
+[navigator-22] [INFO] [1798461325.963362218] [robot_1.navigator]: path of 7.8 m
+[navigator-22] [INFO] [1798461366.394100510] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461366.396267935] [robot_1.navigator]: new goal (-1.80, 5.20)
+[navigator-22] [INFO] [1798461366.461365563] [robot_1.navigator]: path of 13.5 m
+[navigator-22] [INFO] [1798461434.086145269] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461434.089286376] [robot_1.navigator]: new goal (-1.50, -3.40)
+[navigator-22] [INFO] [1798461434.155044009] [robot_1.navigator]: path of 13.2 m
+[navigator-22] [INFO] [1798461498.963963456] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461498.966863165] [robot_1.navigator]: new goal (4.50, -8.40)
+[navigator-22] [INFO] [1798461499.038748202] [robot_1.navigator]: path of 14.0 m
+[navigator-22] [INFO] [1798461567.474883113] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461567.476361586] [robot_1.navigator]: new goal (8.50, -6.80)
+[navigator-22] [INFO] [1798461567.546120089] [robot_1.navigator]: path of 17.6 m
+[navigator-22] [INFO] [1798461653.022422865] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461653.024657255] [robot_1.navigator]: new goal (12.20, 6.40)
+[navigator-22] [INFO] [1798461653.097354799] [robot_1.navigator]: path of 14.9 m
+[navigator-22] [INFO] [1798461725.755922479] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461725.759304052] [robot_1.navigator]: new goal (6.40, 6.40)
+[navigator-22] [INFO] [1798461725.843342224] [robot_1.navigator]: path of 10.7 m
+[navigator-22] [INFO] [1798461779.632813996] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461779.635557972] [robot_1.navigator]: new goal (8.50, 3.20)
+[navigator-22] [INFO] [1798461779.696480302] [robot_1.navigator]: path of 4.9 m
+[navigator-22] [INFO] [1798461808.921133657] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461808.924085540] [robot_1.navigator]: new goal (0.00, 0.00)
+[navigator-22] [INFO] [1798461808.993068029] [robot_1.navigator]: path of 11.7 m
+[navigator-22] [INFO] [1798461868.662551386] [robot_1.navigator]: goal reached
+[navigator-22] [INFO] [1798461987.640625116] [robot_1.navigator]: new goal (-10.00, 4.60)
+[navigator-22] [INFO] [1798461987.673074891] [robot_1.navigator]: path of 13.3 m
+[navigator-22] [INFO] [1798462053.728522399] [robot_1.navigator]: goal reached
+[amcl-19] [INFO] [1798462230.895019275] [robot_1.amcl]: Message Filter dropping message: frame 'robot_1/base_scan' at time 3088.600 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

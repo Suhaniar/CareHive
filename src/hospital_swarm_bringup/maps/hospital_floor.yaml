@@ -1,7 +1,7 @@
 image: hospital_floor.pgm
 mode: trinary
 resolution: 0.050
-origin: [-14.882, -9.996, 0]
+origin: [-14.907, -10.083, 0]
 negate: 0
 occupied_thresh: 0.65
 free_thresh: 0.196

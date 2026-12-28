@@ -1,7 +1,8 @@
 """
 Start the whole simulation: Gazebo hospital world + every robot in robots.yaml + RViz.
 
-Usage: ros2 launch hospital_swarm_bringup sim.launch.py [slam:=robot_1] [headless:=true]
+Usage: ros2 launch hospital_swarm_bringup sim.launch.py [slam:=robot_1 | nav:=robot_1]
+       [headless:=true]
        [rviz:=false] [world:=hospital_floor] [robots_file:=...] [gz_verbosity:=2]
        [gpu:=auto|nvidia|off]
 """
@@ -94,6 +95,11 @@ def _launch(context: LaunchContext) -> list:
     if mapper:
         fleet.robot(mapper)  # fail early on a typo
         _require_slam_toolbox()
+    navigator = arg('nav')
+    if navigator:
+        fleet.robot(navigator)
+        if mapper:
+            raise RuntimeError('use slam:=... to make a map or nav:=... to drive on it, not both')
 
     gz_args = f'-r -v {arg("gz_verbosity")} '
     if headless:
@@ -120,7 +126,7 @@ def _launch(context: LaunchContext) -> list:
                 'namespace': robot.name, 'x': str(robot.x), 'y': str(robot.y),
                 'yaw': str(robot.yaw), 'role': robot.role, 'world': world_name,
                 'robots_file': robots_file, 'use_sim_time': 'true',
-                'static_map_tf': 'false' if robot.name == mapper else 'true',
+                'static_map_tf': 'false' if robot.name in (mapper, navigator) else 'true',
             }.items()))
 
     if mapper:
@@ -128,6 +134,12 @@ def _launch(context: LaunchContext) -> list:
             PythonLaunchDescriptionSource(os.path.join(BRINGUP, 'launch', 'slam.launch.py')),
             launch_arguments={'robot': mapper, 'robots_file': robots_file,
                               'use_sim_time': 'true'}.items()))
+
+    if navigator:
+        actions.append(IncludeLaunchDescription(
+            PythonLaunchDescriptionSource(os.path.join(BRINGUP, 'launch',
+                                                       'navigation.launch.py')),
+            launch_arguments={'robot': navigator, 'robots_file': robots_file}.items()))
 
     layout = os.path.join(os.path.dirname(world_file), f'{world_name}_layout.yaml')
     if os.path.exists(layout):
@@ -137,7 +149,8 @@ def _launch(context: LaunchContext) -> list:
 
     if _truthy(arg('rviz')):
         with open(os.path.join(BRINGUP, 'rviz', 'swarm.rviz'), encoding='utf-8') as f:
-            rviz_cfg = build_rviz_config(yaml.safe_load(f), fleet, slam=bool(mapper))
+            rviz_cfg = build_rviz_config(yaml.safe_load(f), fleet, slam=bool(mapper),
+                                         navigator=navigator)
         rviz_file = os.path.join(tempfile.mkdtemp(prefix='hospital_swarm_rviz_'), 'swarm.rviz')
         with open(rviz_file, 'w', encoding='utf-8') as f:
             yaml.safe_dump(rviz_cfg, f, sort_keys=False)
@@ -158,6 +171,9 @@ def generate_launch_description() -> LaunchDescription:
         DeclareLaunchArgument('slam', default_value='',
                               description='Robot that maps the floor with its LiDAR, e.g. '
                                           'robot_1 (empty = no SLAM)'),
+        DeclareLaunchArgument('nav', default_value='',
+                              description='Robot that drives itself to named places, e.g. '
+                                          'robot_1 (empty = none)'),
         DeclareLaunchArgument('robots_file', default_value=default_robots_file(),
                               description='Fleet definition (robots.yaml)'),
         DeclareLaunchArgument('gz_verbosity', default_value='2',

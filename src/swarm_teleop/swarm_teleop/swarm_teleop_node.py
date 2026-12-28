@@ -16,7 +16,7 @@ from rclpy.clock import Clock, ClockType
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import Joy
-from std_msgs.msg import String
+from std_msgs.msg import Bool, String
 
 from swarm_teleop.node_runner import run_node
 from swarm_teleop.teleop_core import Command, Mapping, TeleopCore
@@ -70,6 +70,7 @@ class SwarmTeleop(Node):
         latched = QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE,
                              durability=DurabilityPolicy.TRANSIENT_LOCAL)
         self.active_pub = self.create_publisher(String, '/teleop/active_robot', latched)
+        self.estop_pub = self.create_publisher(Bool, '/teleop/estop', latched)
         self.create_subscription(Joy, '/joy', self._on_joy, 10)
 
         # Joystick liveness is wall-clock, not sim time: a paused or slow sim must not hide a
@@ -78,7 +79,9 @@ class SwarmTeleop(Node):
         self.create_timer(1.0 / float(p['publish_rate_hz']), self._on_tick, clock=self.steady)
 
         self._last_selection = ''
+        self._last_estop: bool | None = None
         self._publish_selection()
+        self._publish_estop()
         self.get_logger().info(
             f'swarm teleop ready: robots={robots}, cmd_vel '
             f'{"TwistStamped" if self.stamped else "Twist"}. Hold LB to drive; '
@@ -103,6 +106,7 @@ class SwarmTeleop(Node):
                 self.get_logger().info(line)
         self.core.events.clear()
         self._publish_selection()
+        self._publish_estop()
 
     def _publish_selection(self) -> None:
         sel = self.core.selection
@@ -110,6 +114,11 @@ class SwarmTeleop(Node):
             self._last_selection = sel
             self.active_pub.publish(String(data=sel))
             self.get_logger().info(f'active robot: {sel}')
+
+    def _publish_estop(self) -> None:
+        if self.core.estop != self._last_estop:
+            self._last_estop = self.core.estop
+            self.estop_pub.publish(Bool(data=self.core.estop))
 
     def _msg(self, cmd: Command) -> Twist | TwistStamped:
         twist = Twist()

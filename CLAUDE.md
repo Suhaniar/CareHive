@@ -1,4 +1,4 @@
-# CLAUDE.md — Hospital Swarm Simulation (Phase 1: world + 3 robots + Xbox teleop + SLAM map)
+# CLAUDE.md — Hospital Swarm Simulation (Phase 1 + navigation of one robot)
 
 ## What this project is
 
@@ -22,7 +22,11 @@ trails, infection-aware routing and a simulated mesh. **None of that is in scope
 5. **SLAM map from one robot's LiDAR** (added by the user on 2026-12-24): `slam:=robot_N` maps the
    floor with slam_toolbox while that robot is driven by hand.
 
-Do not implement Nav2, leader election, task allocation or mesh simulation in this phase.
+6. **Navigation of one robot** (added by the user on 2026-12-28): `nav:=robot_N` + `goto robot_N
+   ISOLATION 1`. Nav2 does localisation and planning, our own LQR node follows the path. Place names
+   are exactly the signs in the Gazebo world.
+
+Do not implement leader election, task allocation or mesh simulation in this phase.
 Do structure the code so those can be added later without renaming topics or packages.
 
 ---
@@ -39,6 +43,7 @@ Do structure the code so those can be added later without renaming topics or pac
 | Joystick | `joy` (`joy_node`, SDL2-based) + our own `swarm_teleop` node. Xbox One / Series controller, USB or Bluetooth. |
 | Keyboard fallback | `teleop_twist_keyboard` |
 | Viz | RViz2 |
+| Navigation | `nav2_amcl` + `nav2_planner` (NavFn); path following is our own LQR in rclpy, not a Nav2 controller |
 | SLAM | `slam_toolbox` (online async, lifecycle node), `nav2_map_server` only to save the map |
 
 Install (verify each package exists for Jazzy before relying on it):
@@ -51,7 +56,8 @@ sudo apt install ros-jazzy-ros-gz ros-jazzy-joy ros-jazzy-teleop-twist-keyboard 
   ros-jazzy-robot-state-publisher ros-jazzy-turtlebot3-description ros-jazzy-turtlebot3-msgs \
   ros-jazzy-turtlebot3-gazebo ros-jazzy-rviz2 ros-jazzy-tf2-tools ros-jazzy-tf2-ros \
   ros-jazzy-ros2launch ros-jazzy-launch-ros ros-jazzy-ros2cli-common-extensions xterm \
-  ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server
+  ros-jazzy-slam-toolbox ros-jazzy-nav2-map-server ros-jazzy-nav2-amcl ros-jazzy-nav2-planner \
+  ros-jazzy-nav2-navfn-planner ros-jazzy-nav2-lifecycle-manager
 ```
 
 Only copy model files (meshes, SDF) out of the TurtleBot3 packages. Do not edit installed packages.
@@ -69,16 +75,21 @@ capstone_ws/src/
     launch/teleop.launch.py    # joy_node + swarm_teleop
     launch/spawn_robot.launch.py  # spawns ONE robot given namespace, pose, role  (reused per robot)
     launch/slam.launch.py      # slam_toolbox for one robot; started by sim.launch.py slam:=robot_N
+    launch/navigation.launch.py  # amcl + planner + navigator; started by sim.launch.py nav:=robot_N
     config/robots.yaml         # list of robots: name, x, y, yaw, role  (single source of truth)
     config/xbox.yaml           # joystick mapping + speeds
     config/slam.yaml           # slam_toolbox tuning for the 3.5 m LiDAR (frames: slam.py)
-    maps/hospital_floor.*      # map made with slam:=robot_1, in the `map` frame
+    maps/hospital_floor.*      # map made with slam:=robot_1, gaps filled by tools/fill_map_gaps.py
     rviz/swarm.rviz
   hospital_swarm_gazebo/       # ament_cmake: world + models only
     tools/generate_world.py    # GENERATES worlds/hospital_floor.sdf, *_layout.yaml, sign textures
     worlds/hospital_floor.sdf
     models/...                 # beds, carts, desks, door frames, charging dock, signs
     models/turtlebot3_waffle_swarm/model.sdf.template  # TB3 Waffle, @NS@ placeholders
+  hospital_swarm_navigation/   # ament_python: lqr.py (ROS-free), navigator node, goto command
+    config/places.yaml         # named goals; names = signs in the world
+    config/navigator.yaml      # LQR weights, speeds, safety distances
+    config/nav2.yaml           # amcl + planner template (@NS@ etc., filled by bringup navigation.py)
   swarm_teleop/                # ament_python: the multi-robot joystick node
     swarm_teleop/swarm_teleop_node.py
     swarm_teleop/teleop_core.py     # ROS-free state machine (unit-tested)
@@ -115,6 +126,9 @@ Shared:
 - `/map` — `nav_msgs/OccupancyGrid`, latched, only with `slam:=robot_N`. That robot's static
   `map → robot_N/odom` is replaced by `map → robot_N/odom_imu` (slam_toolbox) `→ robot_N/odom`
   (`imu_odometry`: spawn pose + IMU heading correction), so the map is in hospital coordinates.
+- `/teleop/estop` — `std_msgs/Bool`, latched; the navigator refuses goals while it is true.
+- `/robot_N/navigate_to_pose` — `nav2_msgs/NavigateToPose` action, and `/robot_N/nav_path`
+  (`nav_msgs/Path`), only with `nav:=robot_N`. TF is as with `slam:=`, with amcl for slam_toolbox.
 - Reserve (do not create yet) the `/swarm/*` topics from the design: `heartbeat`, `leader`,
   `tasks`, `assign`, `pheromone`, `status`. Do not use any `/swarm/...` name for something else.
 
@@ -278,7 +292,7 @@ unverified instead of ticking them.
 ## Later phases (context only — do NOT build now)
 
 So today's choices don't block these:
-1. **Nav2 per robot** in `/robot_N` (needs the namespaced cmd_vel/odom/scan + prefixed TF above).
+1. **Navigation for every robot at once** (one robot works, see Phase 1 scope) in `/robot_N` (needs the namespaced cmd_vel/odom/scan + prefixed TF above).
 2. **swarm_msgs** + `/swarm/heartbeat` (2 Hz, best-effort), `/swarm/leader`, `/swarm/tasks`,
    `/swarm/assign` (reliable, transient-local), `/swarm/pheromone`, `/swarm/status`.
 3. **Dynamic master election** (Bully-style, term numbers, score = w1·battery + w2·mesh neighbours +
